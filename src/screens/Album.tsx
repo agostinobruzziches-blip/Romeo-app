@@ -7,6 +7,7 @@ import { canSpeak, speak, stopSpeaking } from '../core/speech';
 import { db } from '../db/schema';
 import { BigButton } from '../ui/BigButton';
 import { CardView } from '../ui/CardView';
+import { Medallion } from '../ui/Medallion';
 
 function CardDetail({ id, onClose, readAloud }: { id: string; onClose: () => void; readAloud: boolean }) {
   const card = CARD_BY_ID[id];
@@ -64,9 +65,12 @@ export function Album({ epochId, onBack }: { epochId: EpochId; onBack: () => voi
             Indietro
           </button>
         </header>
-        <p className="mb-4 text-lg" style={{ color: epoch.colors.ink }}>
-          {epoch.intro}
-        </p>
+        <div className="mb-4 flex items-center gap-3">
+          {data.col.owned.has(`medaglione:${epochId}`) && <Medallion epoch={epochId} size={64} />}
+          <p className="flex-1 text-lg" style={{ color: epoch.colors.ink }}>
+            {epoch.intro}
+          </p>
+        </div>
         <div className="grid grid-cols-3 gap-3">
           {cards.map((c) => {
             const owned = data.owned.get(c.id);

@@ -1,4 +1,5 @@
 import type { EpochId } from './epochs';
+import { NEW_CARDS } from './cards2';
 
 export type CardKind = 'personaggio' | 'monumento' | 'oggetto' | 'luogo' | 'animale' | 'scoperta';
 
@@ -24,7 +25,7 @@ export interface CardDef {
  */
 export const STARS_PER_CARD = 3;
 
-export const CARDS: CardDef[] = [
+const BASE_CARDS: CardDef[] = [
   // ---------------- PREISTORIA ----------------
   {
     id: 'pre-lascaux',
@@ -493,5 +494,7 @@ export const CARDS: CardDef[] = [
     milestoneLabel: 'Conquista la tabellina dell’8',
   },
 ];
+
+export const CARDS: CardDef[] = [...BASE_CARDS, ...NEW_CARDS];
 
 export const CARD_BY_ID = Object.fromEntries(CARDS.map((c) => [c.id, c])) as Record<string, CardDef>;

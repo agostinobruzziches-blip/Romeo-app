@@ -3,8 +3,7 @@ import { useState } from 'react';
 import { dayKey } from '../core/dates';
 import { computeStreak } from '../core/streak';
 import { COMPLETED, checkPin } from '../db/repo';
-import { loadCollection, nextCommonCard } from '../core/cards';
-import { CARDS } from '../content/cards';
+import { isCardId, loadCollection, nextStep } from '../core/cards';
 import { db } from '../db/schema';
 import { T } from '../i18n/testi';
 import { BigButton } from '../ui/BigButton';
@@ -28,11 +27,11 @@ export function Home({
     const stars = await db.rewards.where('kind').anyOf('stella', 'bonus-serie').count();
     const medals = await db.rewards.where('kind').equals('medaglia-tenacia').count();
     const today = dayKey();
-    const allCards = await db.cards.toArray();
+    const allCards = (await db.cards.toArray()).filter((c) => isCardId(c.cardId));
     return {
       cards: allCards.length,
       unseen: allCards.filter((c) => !c.seen).length,
-      next: nextCommonCard(await loadCollection()),
+      next: nextStep(await loadCollection()),
       settings,
       stars,
       medals,
@@ -105,8 +104,12 @@ export function Home({
           <span>
             <span className="block text-xl font-bold text-egeo">Linea del tempo e carte</span>
             <span className="text-base text-inchiostro-2">
-              {data.cards} {data.cards === 1 ? 'carta' : 'carte'} su {CARDS.length}
-              {data.next ? ` · prossima tra ${data.next.starsNeeded} ${data.next.starsNeeded === 1 ? 'stella' : 'stelle'}` : ''}
+              {data.cards} {data.cards === 1 ? 'carta' : 'carte'}
+              {data.next
+                ? data.next.step.kind === 'mondo'
+                  ? ` · nuovo mondo tra ${data.next.starsNeeded} ${data.next.starsNeeded === 1 ? 'stella' : 'stelle'}`
+                  : ` · prossima carta tra ${data.next.starsNeeded} ${data.next.starsNeeded === 1 ? 'stella' : 'stelle'}`
+                : ''}
             </span>
           </span>
           {data.unseen > 0 && (
