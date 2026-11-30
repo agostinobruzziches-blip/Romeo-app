@@ -1,7 +1,7 @@
 import { completedSessions, totalMedals, totalStars } from '../db/repo';
 import { db, type EndReason, type RewardEvent, type Session } from '../db/schema';
 import { dayKey } from './dates';
-import { syncCards } from './cards';
+import { syncCards, type RewardItem } from './cards';
 import { STREAK_BONUS_AT, computeStreak, type StreakInfo } from './streak';
 import type { CardDef } from '../content/cards';
 import type { Epoch } from '../content/epochs';
@@ -20,6 +20,8 @@ export interface RewardSummary {
   totalMedals: number;
   newCards: CardDef[];
   newEpochs: Epoch[];
+  /** Carte, mondi scoperti e medaglioni, nell'ordine in cui mostrarli. */
+  rewardItems: RewardItem[];
 }
 
 async function hasRef(ref: string): Promise<boolean> {
@@ -96,5 +98,6 @@ export async function finalizeSession(
     totalMedals: await totalMedals(),
     newCards: cards.newCards,
     newEpochs: cards.newEpochs,
+    rewardItems: cards.items,
   };
 }

@@ -107,7 +107,10 @@ export const GUIDE: GuideSection[] = [
         list: [
           '**1 stella** per ogni missione completata (anche se fermata per stanchezza) e **1 stella** quando migliora: un fatto che diventa sicuro, una tappa o un livello superati. Mai per la velocità.',
           '**Medaglia della tenacia** quando, dopo un errore, arriva alla risposta giusta.',
-          '**Una carta storica ogni 3 stelle**; le **carte rare** arrivano con i traguardi (tabellina conquistata, medaglie, giorni di esplorazione). Ogni carta ha una curiosità vera, con la fonte per verificarla.',
+          '**Carte storiche**: le stelle fanno avanzare lungo un percorso. Nel primo mondo una carta costa 4 stelle, poi 5, 6, 7, fino a 8: le carte arrivano più piano e valgono di più. Ogni carta ha una curiosità vera, con la fonte per verificarla.',
+          '**Mondi nascosti**: ci sono 12 mondi (dalla Preistoria al Medioevo, con Sumeri, Micenei, Fenici, Dori, Etruschi e Macedoni), ma sulla linea del tempo si vede solo «un mondo misterioso». Quando si completano le carte di un mondo, il premio successivo è la **scoperta di un mondo nuovo**, al posto di una carta.',
+          '**Medaglioni**: completate le 6 carte di un mondo si vince il suo medaglione. È una collezione che si scopre solo vincendo il primo.',
+          'Le **carte rare** arrivano con i traguardi (tabelline conquistate, medaglie della tenacia, giorni di esplorazione, livelli di problemi, misure e geometria), quando il loro mondo è già stato scoperto.',
           '**Giorni di esplorazione**: fino a 2 giorni saltati di fila non interrompono la serie e non compare mai «serie persa».',
         ],
       },

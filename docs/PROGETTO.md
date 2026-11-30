@@ -277,7 +277,7 @@ Ordine di introduzione proposto: 2, 10, 5, 3, 4, 9, 6, 8, 7 (dalle più facili; 
 ### 5.7 Stelle, carte e serie di giorni
 - **1 stella** per ogni missione completata (anche se fermata per stanchezza, vedi §5.8).
 - **+1 stella** di miglioramento personale: un fatto che diventa "sicuro" (livello 3) per la prima volta, una tappa superata o una tabellina conquistata in quella missione. Mai per la velocità.
-- Ogni **3 stelle** si sblocca una carta dell'epoca corrente.
+- Le stelle fanno avanzare lungo il percorso dei premi (carte, mondi nuovi, medaglioni): vedi §7.
 - **Carte rare** per traguardi: "Tabellina del 7 conquistata", "10 medaglie della tenacia", "Prima settimana di esplorazione"…
 - **Serie di giorni**: contano i giorni di esplorazione; fino a 2 giorni saltati di fila sono "giorni di riposo" e non interrompono la serie. Bonus stella a 3, 7, 14, 30 giorni. Non compare mai un messaggio di "serie persa": si mostra sempre anche il totale dei giorni.
 
@@ -386,10 +386,16 @@ La missione resta di 8–10 minuti e sempre uguale nella forma.
 - **Linea del tempo** verticale: Preistoria → Egizi → Cretesi → Greci → Romani → Medioevo. Ogni epoca ha i suoi colori.
 - **48 carte** (`src/content/cards.ts`), 8 per epoca: 6 comuni e 2 rare. Ogni carta ha un'illustrazione SVG originale
   (`src/content/art/`), una curiosità vera di 1–2 frasi e una **fonte** per poterla verificare.
-- **Sblocco**: una carta comune ogni **3 stelle**, in ordine cronologico. Un'epoca si apre con la sua prima carta.
+- **Percorso dei premi** (rivisto a dicembre 2026, dopo la prova con Romeo: le carte arrivavano troppo in fretta):
+  le stelle fanno avanzare lungo tappe che costano **4 stelle nel primo mondo, poi 5, 6, 7, al massimo 8**.
+  Le tappe sono le 6 carte comuni di ogni mondo e, tra un mondo e l'altro, la **scoperta del mondo nuovo**.
+- **12 mondi**: Preistoria, Mesopotamia, Egizi, Cretesi, Micenei, Fenici, Dori, Greci, Etruschi, Macedoni, Romani,
+  Medioevo (96 carte). Quelli non ancora scoperti sono nascosti: sulla linea del tempo c'è solo «un mondo misterioso».
+- **Medaglioni dei mondi**: collezione nuova, si sblocca vincendo il primo (6 carte comuni di un mondo).
+- Chi aveva già carte non perde nulla: si contano le tappe già fatte e si aspetta finché le stelle le «coprono».
 - **Epoca di partenza** (impostazioni genitori): la raccolta può partire, per esempio, dai Greci che studia a scuola; poi si
   va avanti nel tempo (Romani, Medioevo) e alla fine si torna alle epoche precedenti. Cambiarla non toglie e non regala carte:
-  le carte comuni restano sempre una ogni 3 stelle.
+  il percorso dei premi resta lo stesso, cambia solo l'ordine dei mondi.
 - **Carte rare** legate ai traguardi: ogni tabellina conquistata (dal 2 al 10), la prima e la decima medaglia della
   tenacia (il fuoco e Odisseo il tenace), 7 giorni di esplorazione.
 - Le carte nuove si mostrano dopo il premio, con la curiosità; nell'album si possono riascoltare con la lettura ad alta voce.

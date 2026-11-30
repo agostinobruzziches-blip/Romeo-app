@@ -18,6 +18,8 @@ import { Medal, Star } from '../ui/Icons';
 import { ProgressBar } from '../ui/ProgressBar';
 import { CardView } from '../ui/CardView';
 import { EPOCH_BY_ID } from '../content/epochs';
+import { Art, EPOCH_EMBLEM } from '../content/art';
+import { Medallion } from '../ui/Medallion';
 import { Screen } from '../ui/Screen';
 
 type Phase =
@@ -476,36 +478,72 @@ export function Mission({ repeat, onExit }: { repeat: boolean; onExit: () => voi
             Giorni di esplorazione: <b>{summary.streak.current}</b> di fila ({summary.streak.totalDays} in tutto)
           </p>
         </div>
-        <BigButton onClick={() => setPhase(summary.newCards.length ? 'carta' : 'fine')}>{T.avanti}</BigButton>
+        <BigButton onClick={() => setPhase(summary.rewardItems.length ? 'carta' : 'fine')}>{T.avanti}</BigButton>
       </Screen>
     );
   }
 
-  if (phase === 'carta' && summary && summary.newCards[cardIdx]) {
-    const card = summary.newCards[cardIdx];
-    const epoch = EPOCH_BY_ID[card.epoch];
-    const opened = summary.newEpochs.find((e) => e.id === card.epoch);
-    const last = cardIdx >= summary.newCards.length - 1;
+  if (phase === 'carta' && summary && summary.rewardItems[cardIdx]) {
+    const item = summary.rewardItems[cardIdx];
+    const last = cardIdx >= summary.rewardItems.length - 1;
+    const epoch = item.type === 'carta' ? EPOCH_BY_ID[item.card.epoch] : item.epoch;
+    let body;
+    if (item.type === 'mondo') {
+      body = (
+        <>
+          <p className="text-2xl font-bold" style={{ color: epoch.colors.ink }}>
+            Hai scoperto un nuovo mondo!
+          </p>
+          <div className="festa-appare overflow-hidden rounded-3xl border-4" style={{ borderColor: epoch.colors.accent, background: epoch.colors.soft }}>
+            <Art id={EPOCH_EMBLEM[epoch.id]} size={200} />
+          </div>
+          <p className="text-4xl font-bold" style={{ color: epoch.colors.accent }}>
+            {epoch.name}
+          </p>
+          <p className="text-base" style={{ color: epoch.colors.ink }}>
+            {epoch.period}
+          </p>
+          <p className="rounded-2xl bg-white p-3 text-lg leading-snug" style={{ color: epoch.colors.ink }}>
+            {epoch.intro} Le sue carte ti aspettano sulla linea del tempo.
+          </p>
+        </>
+      );
+    } else if (item.type === 'medaglione') {
+      body = (
+        <>
+          <p className="text-2xl font-bold">Medaglione: {epoch.name}!</p>
+          <div className="festa-appare">
+            <Medallion epoch={epoch.id} size={210} />
+          </div>
+          {item.first ? (
+            <p className="rounded-2xl bg-ambra-chiaro p-3 text-lg leading-snug font-bold">
+              Hai sbloccato una nuova collezione: i Medaglioni dei mondi! Ne vinci uno ogni volta che completi le carte di
+              un mondo.
+            </p>
+          ) : (
+            <p className="rounded-2xl bg-white p-3 text-lg leading-snug">Hai raccolto tutte le carte di questo mondo.</p>
+          )}
+        </>
+      );
+    } else {
+      body = (
+        <>
+          <p className="text-2xl font-bold" style={{ color: epoch.colors.ink }}>
+            {item.card.rare ? 'Carta rara!' : 'Nuova carta!'}
+          </p>
+          <div className="festa-appare flex w-full justify-center">
+            <CardView id={item.card.id} owned size="grande" />
+          </div>
+          <p className="rounded-2xl bg-white p-3 text-lg leading-snug" style={{ color: epoch.colors.ink }}>
+            {item.card.fact}
+          </p>
+        </>
+      );
+    }
     return (
       <div style={{ background: epoch.colors.bg }}>
         <Screen>
-          <div className="flex flex-1 flex-col items-center justify-center gap-4 overflow-y-auto py-2 text-center">
-            {opened ? (
-              <p className="festa-appare rounded-2xl bg-white px-4 py-2 text-xl font-bold" style={{ color: epoch.colors.accent }}>
-                Nuova epoca: {opened.name}!
-              </p>
-            ) : (
-              <p className="text-2xl font-bold" style={{ color: epoch.colors.ink }}>
-                {card.rare ? 'Carta rara!' : 'Nuova carta!'}
-              </p>
-            )}
-            <div className="festa-appare flex w-full justify-center">
-              <CardView id={card.id} owned size="grande" />
-            </div>
-            <p className="rounded-2xl bg-white p-3 text-lg leading-snug" style={{ color: epoch.colors.ink }}>
-              {card.fact}
-            </p>
-          </div>
+          <div className="flex flex-1 flex-col items-center justify-center gap-4 overflow-y-auto py-2 text-center">{body}</div>
           <BigButton onClick={() => (last ? setPhase('fine') : setCardIdx(cardIdx + 1))}>{T.avanti}</BigButton>
         </Screen>
       </div>
