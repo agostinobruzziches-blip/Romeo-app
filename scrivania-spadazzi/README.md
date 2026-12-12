@@ -4,7 +4,23 @@ Dashboard per la posta di Federica: ogni mattina mostra cosa è urgente, a chi d
 
 È un **artefatto di claude.ai** (`index.html`), non una pagina web autonoma: usa i servizi che il visualizzatore di claude.ai mette a disposizione della pagina.
 
-## Come funziona
+## Com'è fatta (versione semplificata)
+
+Una sola colonna, uguale su telefono e PC, in due pagine:
+
+1. **Le cose da fare**:
+   - il punto di oggi, scritto da Claude, con la barra "ti restano N mail" e il pulsante "Comincia dalla prima";
+   - tre gruppi: *Prima di tutto*, *Da rispondere*, *Aspetti una risposta*. Ogni mail è una riga con chi scrive, cosa serve e un pulsante (Rispondi / Sollecita / Leggi);
+   - *I prossimi 7 giorni*: il calendario e le date trovate nelle mail, con "Metti in agenda";
+   - in fondo, chiuse: le mail solo da leggere e quelle già sbrigate.
+2. **Una mail alla volta**:
+   - cosa ti chiede, le date con "Metti in agenda" e "Leggi la mail";
+   - la risposta già pronta e modificabile, con un grande "Invia" da toccare due volte;
+   - sotto, tre link: chiedi a Claude di riscriverla, finiscila in Gmail, non serve rispondere.
+
+   Dopo l'invio passa da sola alla mail successiva.
+
+## Come funziona dietro
 
 | Pezzo | Cosa fa | Da dove |
 |---|---|---|
