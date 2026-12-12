@@ -1,0 +1,811 @@
+<title>Scrivania Dott.ssa Spadazzi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: testata blu notte; sotto, il punto del giorno e tre schede (Posta, Calendario, Pratiche).
+   Posta: elenco a sinistra e mail aperta a destra su schermo largo; una cosa alla volta sul telefono. */
+:root {
+  --notte: #1a1c4f; --lavanda: #b9bac9;
+  --bg: #f6f6fa; --card: #ffffff; --fg: #17182f; --muted: #4b4d6a; --line: #d9dae5; --soft: #eeeef5;
+  --accent: #1a1c4f; --accent-ink: #ffffff;
+  --band: #1a1c4f; --band-ink: #ffffff; --band-sub: #c9cae0;
+  --urg: #b3261e; --urg-bg: #fdecea;
+  --oggi: #8a5a00; --oggi-bg: #fdf3dc;
+  --sett: #1f5aa6; --sett-bg: #e7effa;
+  --ok: #17643a; --ok-bg: #e4f2ea;
+  --demo-bg: #fff4c2; --demo-ink: #3d3200;
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-text: "Source Serif 4", Georgia, serif;
+  --font-name: "Pinyon Script", "Apple Chancery", cursive;
+  --r: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1026; --card: #181a38; --fg: #ecedf5; --muted: #b6b8d0; --line: #33355a; --soft: #22244a;
+    --accent: #c9cae0; --accent-ink: #11122a; --band: #0b0c22; --band-ink: #fff; --band-sub: #c9cae0;
+    --urg: #ff9b93; --urg-bg: #3d1c1f; --oggi: #f2c96b; --oggi-bg: #3a2e12; --sett: #9cc3f5; --sett-bg: #182b47;
+    --ok: #8fd6ad; --ok-bg: #173527; --demo-bg: #3a3311; --demo-ink: #fbeeb0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1026; --card: #181a38; --fg: #ecedf5; --muted: #b6b8d0; --line: #33355a; --soft: #22244a;
+  --accent: #c9cae0; --accent-ink: #11122a; --band: #0b0c22; --band-ink: #fff; --band-sub: #c9cae0;
+  --urg: #ff9b93; --urg-bg: #3d1c1f; --oggi: #f2c96b; --oggi-bg: #3a2e12; --sett: #9cc3f5; --sett-bg: #182b47;
+  --ok: #8fd6ad; --ok-bg: #173527; --demo-bg: #3a3311; --demo-ink: #fbeeb0;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-ui); font-size: 1.05rem; line-height: 1.5; }
+.wrap { max-width: 78rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { margin: 0; line-height: 1.25; text-wrap: balance; }
+p { margin: 0; }
+button { font: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+[hidden] { display: none !important; }
+.muted { color: var(--muted); }
+.small { font-size: .92rem; }
+
+/* Testata */
+.top { background: var(--band); color: var(--band-ink); overflow: hidden; }
+.top .wrap { padding-block: 14px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.top .caduceo { height: 64px; width: auto; color: var(--lavanda); flex: none; margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); }
+.top .saluto { flex: 1 1 14rem; min-width: 0; }
+.top .saluto h1 { font-family: var(--font-name); font-weight: 400; font-size: 2rem; }
+.top .saluto p { color: var(--band-sub); font-size: .95rem; text-transform: capitalize; }
+.top .azioni { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.stato { font-size: .85rem; color: var(--band-sub); }
+.modo { font-size: .78rem; font-weight: 700; letter-spacing: .06em; padding: 4px 10px; border-radius: 999px; border: 1px solid currentColor; }
+.modo.demo { background: var(--demo-bg); color: var(--demo-ink); border-color: transparent; }
+.modo.live { color: #9be3b9; }
+.btn { border: 2px solid var(--accent); background: var(--card); color: var(--accent); border-radius: 10px; padding: 9px 16px; min-height: 46px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.danger { border-color: var(--urg); color: var(--urg); }
+.btn.ok { background: var(--ok); border-color: var(--ok); color: var(--card); }
+.btn.on-band { background: transparent; color: var(--band-ink); border-color: var(--band-sub); }
+.btn[disabled] { opacity: .5; cursor: default; }
+.link { background: none; border: 0; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 6px 0; font-weight: 500; }
+
+main { padding-block: 20px 48px; display: grid; gap: 18px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); }
+
+/* Avvisi */
+.banner { display: flex; gap: 12px 18px; align-items: center; flex-wrap: wrap; padding: 14px 18px; border-radius: var(--r); }
+.banner.demo { background: var(--demo-bg); color: var(--demo-ink); }
+.banner.err { background: var(--urg-bg); color: var(--fg); border: 1px solid var(--urg); }
+.banner > div { flex: 1 1 20rem; min-width: 0; }
+
+/* Il punto del giorno */
+.recap { padding: 18px 20px; display: grid; gap: 16px; }
+.recap .testo { font-family: var(--font-text); font-size: 1.15rem; line-height: 1.6; max-width: 62rem; }
+.recap .testo.attesa { color: var(--muted); font-style: italic; }
+.contatori { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 720px) { .contatori { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.cont { text-align: left; border: 2px solid var(--line); background: var(--card); color: var(--fg); border-radius: var(--r); padding: 12px 14px; cursor: pointer; display: grid; gap: 2px; border-left-width: 8px; }
+.cont b { font-size: 1.9rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.cont span { font-size: .92rem; color: var(--muted); }
+.cont.urg { border-left-color: var(--urg); } .cont.urg b { color: var(--urg); }
+.cont.risp { border-left-color: var(--oggi); }
+.cont.att { border-left-color: var(--sett); }
+.cont.scad { border-left-color: var(--accent); }
+.cont[aria-pressed="true"] { border-color: var(--accent); background: var(--soft); }
+
+/* Schede */
+.tabs { display: flex; gap: 6px; border-bottom: 2px solid var(--line); flex-wrap: wrap; }
+.tabs button { border: 0; background: none; color: var(--muted); padding: 10px 16px; font-weight: 600; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; min-height: 46px; }
+.tabs button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
+.tabs .n { font-size: .8rem; background: var(--soft); border-radius: 999px; padding: 1px 8px; margin-left: 4px; }
+
+/* Posta */
+.posta { display: grid; grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .posta { grid-template-columns: minmax(0, 1fr); } .posta.aperta .lista { display: none; } .posta:not(.aperta) .dettaglio { display: none; } }
+.filtri { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.filtri button { border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 999px; padding: 6px 12px; cursor: pointer; font-size: .9rem; min-height: 38px; }
+.filtri button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.elenco { display: grid; gap: 8px; }
+.riga { text-align: left; width: 100%; border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: var(--r); padding: 12px 14px 12px 16px; cursor: pointer; display: grid; gap: 4px; position: relative; overflow: hidden; }
+.riga::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 6px; background: var(--c, var(--line)); }
+.riga[aria-current="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.riga.fatta { opacity: .6; }
+.riga .r1 { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.riga .chi { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.riga .chi.nl::after { content: " ●"; color: var(--sett); font-size: .8em; }
+.riga .quando { font-size: .82rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.riga .ogg { font-size: .95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.riga .sint { font-size: .9rem; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { font-size: .75rem; font-weight: 700; letter-spacing: .03em; padding: 2px 8px; border-radius: 999px; background: var(--soft); color: var(--muted); white-space: nowrap; }
+.chip.urg { background: var(--urg-bg); color: var(--urg); }
+.chip.oggi { background: var(--oggi-bg); color: var(--oggi); }
+.chip.sett { background: var(--sett-bg); color: var(--sett); }
+.chip.ok { background: var(--ok-bg); color: var(--ok); }
+.vuoto { padding: 28px 18px; text-align: center; color: var(--muted); }
+
+.dettaglio { padding: 20px; display: grid; gap: 18px; min-width: 0; }
+.dettaglio .testa { display: grid; gap: 6px; }
+.dettaglio h2 { font-size: 1.35rem; font-family: var(--font-text); }
+.inbreve { background: var(--soft); border-radius: var(--r); padding: 14px 16px; display: grid; gap: 8px; }
+.inbreve .tit { font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.scadenze { display: grid; gap: 8px; }
+.scad { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+.scad b { font-variant-numeric: tabular-nums; }
+.bozza { display: grid; gap: 10px; }
+.bozza textarea { width: 100%; min-height: 15rem; resize: vertical; font-family: var(--font-text); font-size: 1.08rem; line-height: 1.55; padding: 14px; border: 2px solid var(--line); border-radius: var(--r); background: var(--card); color: var(--fg); }
+.bozza textarea:focus { border-color: var(--accent); outline: none; }
+.bozza .a { font-size: .9rem; color: var(--muted); }
+.azioni-bozza { display: flex; gap: 10px; flex-wrap: wrap; }
+.conferma { border: 2px solid var(--accent); border-radius: var(--r); padding: 14px 16px; display: grid; gap: 10px; background: var(--soft); }
+.ritocchi { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.ritocchi button { border: 1px dashed var(--muted); background: transparent; color: var(--fg); border-radius: 999px; padding: 5px 12px; cursor: pointer; font-size: .88rem; min-height: 36px; }
+.ritocchi input { flex: 1 1 14rem; min-width: 0; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--fg); font: inherit; font-size: .95rem; min-height: 40px; }
+details.conv { border-top: 1px solid var(--line); padding-top: 12px; }
+details.conv summary { cursor: pointer; font-weight: 600; min-height: 36px; }
+.msg { border-left: 3px solid var(--line); padding: 8px 0 8px 14px; margin-top: 10px; }
+.msg.mio { border-left-color: var(--accent); }
+.msg .mh { font-size: .85rem; color: var(--muted); }
+.msg pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-text); font-size: 1rem; margin: 6px 0 0; }
+.indietro { justify-self: start; }
+
+/* Calendario */
+.cal { padding: 18px 20px; display: grid; gap: 16px; }
+.settimana { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.gg { border: 1px solid var(--line); border-radius: 10px; padding: 8px; min-height: 4.6rem; display: grid; align-content: start; gap: 4px; background: var(--card); text-align: left; color: var(--fg); cursor: pointer; }
+.gg .nn { font-size: .78rem; color: var(--muted); text-transform: capitalize; }
+.gg b { font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.gg.oggi { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.puntini { display: flex; gap: 3px; flex-wrap: wrap; }
+.puntini i { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.puntini i.m { background: var(--urg); }
+@media (max-width: 560px) { .gg { min-height: 3.6rem; padding: 6px 4px; } .gg .nn { font-size: .7rem; } }
+.agenda { display: grid; gap: 14px; }
+.giorno h3 { font-size: 1rem; text-transform: capitalize; margin-bottom: 6px; }
+.ev { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); margin-top: 6px; }
+.ev .h { font-variant-numeric: tabular-nums; color: var(--muted); font-size: .92rem; }
+.ev.mail { border-left: 5px solid var(--urg); }
+.ev.cal { border-left: 5px solid var(--muted); }
+.ev .t { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 560px) { .ev { grid-template-columns: 3.4rem minmax(0, 1fr); } .ev .btn, .ev .chip { grid-column: 2; justify-self: start; } }
+.legenda { display: flex; gap: 16px; flex-wrap: wrap; font-size: .88rem; color: var(--muted); }
+.legenda i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+/* Pratiche */
+.pratiche { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 12px; }
+.pratica { padding: 16px; display: grid; gap: 8px; align-content: start; }
+.pratica h3 { font-family: var(--font-text); font-size: 1.12rem; }
+.pratica ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+
+.avanzamento { font-size: .9rem; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+.giro { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--accent); animation: g 0.9s linear infinite; }
+@keyframes g { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .giro { animation: none; } }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); background: var(--fg); color: var(--bg); padding: 12px 18px; border-radius: 10px; font-weight: 600; max-width: calc(100% - 32px); z-index: 20; }
+footer .wrap { padding-block: 10px 30px; font-size: .85rem; color: var(--muted); display: grid; gap: 6px; }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <svg class="caduceo" aria-hidden="true" viewBox="0 0.7 65.3 122.9"><path fill="currentColor" d="M 11.17 122.91 C 10.83 122.50 10.68 121.30 10.68 119.01 L 10.68 115.69 L 9.27 115.05 C 6.14 113.63 4.86 111.51 4.86 107.71 C 4.86 105.71 5.01 105.08 5.77 103.97 C 6.74 102.54 6.74 102.55 5.10 100.74 C 2.82 98.24 2.27 92.16 4.15 90.16 C 4.54 89.74 4.86 89.24 4.86 89.05 C 4.86 88.85 4.13 87.75 3.24 86.60 C 0.46 83.03 0.13 82.14 0.11 78.33 C 0.10 75.27 0.19 74.83 1.12 73.22 C 1.67 72.25 2.60 70.96 3.16 70.36 L 4.19 69.27 L 2.90 67.72 C 2.19 66.87 1.20 65.30 0.70 64.23 C -0.10 62.51 -0.20 61.82 -0.22 58.23 C -0.24 54.71 -0.14 53.93 0.57 52.36 C 1.02 51.36 1.85 50.10 2.42 49.56 C 3.42 48.60 3.78 47.64 3.14 47.64 C 2.96 47.64 1.95 46.78 0.88 45.73 C -2.08 42.81 -3.61 37.76 -2.40 34.90 L -1.86 33.62 L -3.17 32.57 C -4.45 31.52 -5.16 30.41 -6.19 27.82 L -6.71 26.52 L -8.50 27.10 C -10.21 27.64 -10.37 27.64 -12.15 26.92 C -13.31 26.46 -14.75 26.19 -15.99 26.20 C -17.39 26.22 -18.49 25.98 -19.68 25.40 C -20.62 24.95 -22.09 24.53 -22.95 24.48 C -24.00 24.42 -25.17 23.99 -26.49 23.18 C -27.90 22.32 -28.89 21.96 -29.96 21.95 C -31.66 21.93 -34.41 20.59 -35.86 19.08 L -36.78 18.13 L -34.82 17.69 C -32.42 17.15 -26.07 13.97 -21.76 11.16 C -20.01 10.01 -16.37 7.62 -13.65 5.83 C -7.59 1.84 -7.13 1.60 -4.37 1.06 C 2.01 -0.19 7.04 2.74 7.86 8.20 C 8.18 10.30 7.59 12.14 6.05 13.87 C 5.39 14.59 4.86 15.33 4.86 15.51 C 4.86 15.69 5.37 16.26 5.99 16.78 C 6.90 17.55 7.35 17.69 8.35 17.53 C 10.21 17.23 10.50 16.73 10.53 13.76 C 10.55 11.77 10.38 10.77 9.83 9.65 C 8.31 6.58 9.18 3.30 11.89 1.89 C 15.55 -0.01 19.50 1.89 19.94 5.78 C 20.06 6.87 19.86 7.77 19.17 9.28 C 18.35 11.07 18.25 11.69 18.34 14.40 L 18.44 17.48 L 20.10 17.59 C 21.62 17.69 23.91 16.95 23.91 16.36 C 23.91 16.24 23.54 15.64 23.08 15.05 C 21.05 12.37 20.87 8.02 22.69 5.32 C 24.95 1.96 27.99 0.86 32.48 1.79 C 36.60 2.64 38.32 3.67 48.31 11.25 C 50.71 13.07 54.73 15.73 57.25 17.18 C 61.61 19.69 61.92 19.81 63.69 19.67 C 65.39 19.55 65.54 19.60 65.54 20.30 C 65.54 21.33 63.30 23.88 61.64 24.73 C 60.89 25.10 59.65 25.42 58.89 25.42 C 58.13 25.42 56.61 25.83 55.50 26.33 C 53.87 27.08 53.20 27.21 51.91 27.02 C 50.78 26.85 50.10 26.92 49.55 27.29 C 48.66 27.87 46.51 28.29 43.67 28.45 C 37.82 28.76 35.86 28.93 35.54 29.13 C 35.35 29.25 34.97 29.88 34.69 30.53 C 34.15 31.84 32.71 33.44 31.23 34.40 C 30.34 34.97 30.26 35.21 30.26 37.26 C 30.26 40.42 29.11 42.84 26.17 45.89 L 23.82 48.32 L 25.28 50.06 C 27.44 52.64 28.13 54.42 28.14 57.45 C 28.15 62.19 26.98 64.86 23.66 67.71 L 21.98 69.14 L 23.07 70.30 C 25.63 73.04 25.85 73.61 25.83 77.45 C 25.80 81.79 25.23 83.09 22.16 85.76 C 20.19 87.48 19.51 88.57 20.40 88.57 C 20.61 88.57 21.18 89.48 21.67 90.59 C 23.24 94.11 22.53 97.77 19.64 101.05 C 18.89 101.91 18.26 102.69 18.26 102.80 C 18.26 102.91 18.66 103.58 19.15 104.30 C 19.86 105.35 20.03 106.03 20.03 107.86 C 20.03 111.83 17.55 115.02 14.46 115.02 L 13.43 115.02 L 13.19 118.98 C 12.97 122.61 12.72 123.46 11.87 123.48 C 11.75 123.49 11.43 123.23 11.17 122.91 Z M 12.27 113.76 C 12.27 108.62 12.14 105.85 11.91 105.85 C 11.67 105.85 11.57 108.64 11.60 113.96 C 11.62 118.57 11.78 121.99 11.96 121.88 C 12.13 121.77 12.27 118.12 12.27 113.76 Z M 10.70 109.58 C 10.66 106.46 10.19 105.83 9.26 107.64 C 8.59 108.93 8.79 111.30 9.72 113.08 L 10.27 114.14 L 10.50 113.26 C 10.63 112.77 10.72 111.12 10.70 109.58 Z M 14.73 112.93 C 15.23 111.99 15.19 108.56 14.67 108.04 C 13.88 107.25 13.73 107.61 13.62 110.61 C 13.54 112.79 13.62 113.61 13.93 113.61 C 14.17 113.61 14.53 113.30 14.73 112.93 Z M 17.60 111.26 C 19.87 107.59 19.00 104.78 14.53 101.26 L 12.42 99.61 C 11.63 98.99 10.54 97.84 10 97.06 C 9.12 95.80 9.03 95.39 9.16 93.56 L 9.31 91.48 L 7.84 90.55 C 7.04 90.04 6.12 89.62 5.80 89.62 C 4.30 89.62 3.54 94.16 4.61 96.73 C 5.64 99.19 8.88 102.01 12.27 103.39 C 14.04 104.11 16.07 106.30 16.35 107.81 C 16.59 109.05 16.43 110.84 15.93 112.55 C 15.70 113.34 15.74 113.39 16.26 112.95 C 16.58 112.69 17.19 111.92 17.60 111.26 Z M 7.45 110.82 C 7.17 108.45 7.51 106.91 8.60 105.74 C 9.66 104.59 9.51 103.85 8.17 103.51 C 7.38 103.32 7.06 103.46 6.37 104.30 C 5.62 105.20 5.54 105.59 5.67 107.67 C 5.77 109.28 6.07 110.42 6.60 111.28 C 7.04 111.98 7.45 112.55 7.52 112.55 C 7.59 112.55 7.56 111.77 7.45 110.82 Z M 17.97 99.59 C 19.80 97.94 20.72 95.96 20.72 93.68 C 20.72 90.30 18.64 87.42 14.20 84.68 C 11.64 83.10 9.18 80.93 8.54 79.69 C 7.75 78.16 7.90 75.81 8.89 74.35 C 9.87 72.91 9.90 72.94 6.71 70.95 C 4.56 69.60 4.41 69.66 2.94 72.35 C 1.54 74.94 1.37 77.62 2.40 80.83 C 3.08 82.93 3.56 83.71 5.37 85.56 C 6.68 86.90 8.41 88.21 9.75 88.89 C 14.10 91.09 16.20 93.88 14.95 95.80 C 14.63 96.28 14.39 97.39 14.39 98.36 C 14.39 101.26 15.64 101.69 17.97 99.59 Z M 13.01 97.30 C 13.09 94.39 12.75 93.15 11.87 93.15 C 11.40 93.15 11.50 97.88 11.99 98.37 C 12.72 99.10 12.98 98.84 13.01 97.30 Z M 10.76 93.94 C 10.62 93.35 10.60 93.35 10.35 93.94 C 10.20 94.28 10.20 94.84 10.35 95.18 C 10.60 95.76 10.62 95.76 10.76 95.18 C 10.85 94.84 10.85 94.28 10.76 93.94 Z M 19.97 85.48 C 22.45 83.97 23.97 81.18 24.19 77.71 C 24.34 75.39 24.26 74.95 23.27 72.94 C 22.67 71.72 21.82 70.40 21.37 70 C 20.21 68.94 15.14 65.5 13.68 64.76 C 13.00 64.42 11.45 63.49 10.24 62.69 C 8.34 61.43 7.93 60.96 7.33 59.36 C 6.18 56.31 6.42 54.21 8.13 52.33 C 9.10 51.26 8.76 50.71 6.44 49.53 L 4.44 48.52 L 3.20 49.94 C 1.28 52.13 0.63 53.96 0.63 57.23 C 0.63 59.66 0.78 60.39 1.71 62.32 C 2.96 64.95 5.35 67.42 8.27 69.13 C 12.69 71.71 16.26 74.27 16.90 75.31 C 17.26 75.91 17.56 77 17.56 77.73 C 17.56 79.14 16.58 81.41 15.65 82.19 C 14.71 82.97 15.02 83.88 16.59 84.98 C 18.38 86.24 18.66 86.28 19.97 85.48 Z M 13.69 80.10 C 13.79 75.33 13.77 75.23 12.62 74.63 L 11.57 74.08 L 11.57 77.78 C 11.57 81.14 11.64 81.55 12.34 82.20 C 12.76 82.60 13.23 82.80 13.37 82.66 C 13.51 82.51 13.66 81.36 13.69 80.10 Z M 15.93 78.98 C 16.00 77.05 15.28 77.27 15.16 79.21 C 15.08 80.58 15.15 80.89 15.47 80.56 C 15.70 80.33 15.91 79.62 15.93 78.98 Z M 10.58 76.86 C 10.07 76.35 9.67 77.79 10.00 78.98 C 10.25 79.91 10.26 79.90 10.60 78.57 C 10.83 77.67 10.82 77.10 10.58 76.86 Z M 21.78 65.46 C 24.73 63.30 26.13 60.44 26.18 56.46 C 26.20 54.85 26.00 53.76 25.51 52.78 C 24.85 51.44 21.85 48 21.35 48 C 21.21 48 20.08 47.37 18.84 46.61 C 17.57 45.83 14.74 44.64 12.39 43.90 C 7.67 42.40 4.54 40.68 2.98 38.73 C 2.12 37.67 1.88 36.98 1.76 35.29 C 1.59 33.07 1.87 32.72 2.88 33.84 C 4.30 35.41 7.85 34.96 9.37 33.02 C 10.17 32.00 10.10 31.26 9.16 30.87 C 6.58 29.80 3.51 30.15 1.16 31.76 C -1.80 33.81 -2.65 37.25 -0.98 40.51 C 0.58 43.58 2.82 45.25 10.44 49.03 C 16.85 52.21 18.01 52.96 19 54.56 C 20.35 56.76 19.50 60.16 17.03 62.42 C 15.65 63.67 15.52 64.22 16.42 65.01 C 17.24 65.73 19.03 66.66 19.63 66.68 C 19.90 66.69 20.87 66.14 21.78 65.46 Z M 4.41 31.91 C 3.98 31.47 4.54 31.06 5.59 31.06 C 6.16 31.06 6.63 31.22 6.63 31.41 C 6.63 31.61 6.40 31.77 6.13 31.77 C 5.85 31.77 5.41 31.85 5.14 31.96 C 4.87 32.06 4.54 32.03 4.41 31.91 Z M 14.55 58.87 C 14.81 54.27 14.80 54.22 13.98 53.58 C 12.91 52.76 11.91 52.43 11.59 52.81 C 11.45 52.98 11.42 55.22 11.54 57.80 C 11.73 62.34 11.77 62.50 12.62 62.97 C 14.24 63.85 14.28 63.75 14.55 58.87 Z M 17.37 60.59 C 18.30 59.18 18.36 57.80 17.57 56.53 C 17.17 55.89 16.69 55.46 16.50 55.58 C 16.05 55.86 16.04 61.40 16.5 61.40 C 16.69 61.40 17.08 61.03 17.37 60.59 Z M 10.51 57.69 C 10.51 54.99 10.41 54.35 9.99 54.35 C 9.39 54.35 8.92 55.12 8.58 56.71 C 8.41 57.50 8.55 58.32 9.05 59.44 C 10.14 61.91 10.51 61.48 10.51 57.69 Z M 22.61 46.18 C 25.96 44.45 28.83 40.34 29.11 36.88 C 29.27 34.91 29.20 34.67 28.16 33.35 C 26.43 31.18 24.58 30.23 22.01 30.21 C 19.67 30.20 17.82 30.89 17.64 31.83 C 17.57 32.15 17.98 32.93 18.55 33.57 C 19.44 34.57 19.84 34.73 21.67 34.87 C 23.54 35.00 23.89 34.91 24.86 34.10 C 25.46 33.59 26.05 33.18 26.17 33.18 C 26.47 33.18 26.01 36.01 25.58 36.88 C 24.31 39.40 21.07 42.09 18.16 43.04 C 16.36 43.63 16.57 44.29 18.97 45.56 C 21.13 46.70 21.50 46.76 22.61 46.18 Z M 21.71 31.88 C 20.71 31.62 21.00 31.06 22.13 31.06 C 23.30 31.06 23.84 31.58 23.00 31.91 C 22.69 32.02 22.42 32.10 22.39 32.08 C 22.35 32.06 22.05 31.96 21.71 31.88 Z M 15.14 42.97 C 15.29 41.68 15.42 39.23 15.79 30.89 C 16.01 25.84 16.25 21.52 16.33 21.29 C 16.41 21.06 16.5 19.00 16.53 16.71 L 16.59 12.54 L 14.17 12.30 C 12.85 12.16 11.71 12.10 11.65 12.16 C 11.59 12.23 11.46 18.95 11.37 27.11 C 11.25 38.76 11.31 42.01 11.65 42.24 C 12.23 42.62 14.09 43.31 14.65 43.37 C 14.89 43.39 15.12 43.21 15.14 42.97 Z M 19.08 41.67 C 20.69 40.93 23.21 38.79 23.21 38.16 C 23.21 37.94 22.97 37.76 22.68 37.76 C 22.39 37.76 22.19 37.58 22.24 37.36 C 22.28 37.14 21.78 36.81 21.10 36.62 C 20.43 36.44 19.32 35.80 18.63 35.20 L 17.39 34.10 L 17.28 36.33 C 17.22 37.55 17.25 38.63 17.35 38.73 C 17.44 38.82 18.25 38.66 19.13 38.35 C 21.32 37.61 21.16 38.15 18.89 39.20 C 17.09 40.03 16.57 40.75 16.99 41.84 C 17.24 42.49 17.31 42.48 19.08 41.67 Z M 10.42 40.87 C 10.17 40.24 5.92 37.76 5.07 37.76 C 4.46 37.76 4.5 37.89 5.41 38.84 C 7.57 41.09 11.05 42.51 10.42 40.87 Z M 10.23 38.56 C 10.49 37.5 10.57 34.24 10.33 34.24 C 10.21 34.24 9.60 34.62 8.98 35.08 C 8.37 35.55 7.32 36.16 6.66 36.42 L 5.45 36.91 L 7.53 37.99 C 10.11 39.32 10.04 39.31 10.23 38.56 Z M 31.55 31.25 C 32.38 30.38 33.32 29.26 33.64 28.77 C 34.22 27.89 34.21 27.85 32.52 26.03 C 31.58 25.01 30.68 24.13 30.53 24.07 C 30.38 24.00 29.54 24.58 28.67 25.35 C 26.29 27.44 24.83 28.03 21.97 28.05 C 20.61 28.06 19.10 27.98 18.62 27.89 C 17.82 27.73 17.74 27.82 17.74 28.94 C 17.74 30.31 17.69 30.30 20.53 29.63 C 22.76 29.10 25.80 29.95 27.71 31.64 C 28.44 32.27 29.25 32.80 29.53 32.81 C 29.80 32.82 30.71 32.12 31.55 31.25 Z M 0.25 31.28 C 0.47 31.01 1.48 30.43 2.48 30.00 C 3.99 29.35 4.71 29.25 6.53 29.42 C 7.75 29.53 9.04 29.78 9.40 29.98 C 10.23 30.42 10.51 30.15 10.51 28.92 L 10.51 27.96 L 7.60 27.97 C 5.37 27.98 4.31 27.80 3.06 27.23 C 1.55 26.54 -0.78 24.33 -1.69 22.75 C -2.05 22.12 -2.20 22.20 -3.72 23.83 C -4.62 24.80 -5.36 25.80 -5.36 26.05 C -5.36 27.03 -3.90 29.28 -2.48 30.5 C -0.87 31.88 -0.37 32.02 0.25 31.28 Z M 39.58 27.32 C 40.43 27 40.26 26.61 38.92 25.78 C 38.25 25.36 36.96 23.92 36.07 22.57 C 34.62 20.39 34.32 20.12 33.30 20.12 C 30.83 20.12 30.71 21.62 32.99 24.05 C 34.72 25.90 36.05 26.76 37.85 27.21 C 38.43 27.35 38.93 27.48 38.96 27.50 C 39.00 27.52 39.28 27.44 39.58 27.32 Z M 9.32 25.93 C 10.28 25.74 10.5 24.87 10.50 21.28 L 10.51 18.37 L 8.39 18.59 L 6.28 18.82 L 4.69 17.22 C 2.71 15.25 2.62 14.23 4.29 12.83 C 5.89 11.49 6.63 9.92 6.63 7.84 C 6.63 6.33 6.46 5.91 5.30 4.64 C 3.55 2.69 1.26 1.85 -2.04 1.93 C -4.21 1.99 -4.95 2.20 -7.51 3.47 C -9.14 4.28 -11.37 5.54 -12.46 6.27 L -17.40 9.58 C -23.83 13.89 -27.17 15.75 -33.40 18.51 L -34.81 19.14 L -33.81 19.66 C -31.98 20.62 -29.25 20.66 -26.79 19.78 C -22.65 18.28 -11.58 11.32 -10.54 9.56 C -9.69 8.12 -9.24 8.49 -9.24 10.64 C -9.24 14.75 -5.49 18.35 -1.21 18.36 C -0.58 18.36 -0.07 18.52 -0.07 18.71 C -0.07 18.91 -0.25 19.07 -0.46 19.07 C -1.10 19.07 -0.59 21.71 0.28 22.95 C 1.30 24.38 3.49 25.75 5.33 26.10 C 6.69 26.36 7.29 26.33 9.32 25.93 Z M 47.90 26.13 C 47.90 25.94 47.46 25.52 46.93 25.20 C 44.41 23.67 42.67 22.37 41.34 21.04 C 38.45 18.14 38.57 18.21 37.34 18.93 C 36.75 19.28 36.26 19.83 36.26 20.15 C 36.26 21.05 40.28 24.66 42.33 25.59 C 44.24 26.45 47.90 26.81 47.90 26.13 Z M -7.80 25.05 C -7.11 24.70 -5.79 23.74 -4.87 22.91 C -2.15 20.48 -2.04 19.67 -4.39 19.24 C -5.67 19 -5.78 19.06 -8.09 21.44 C -9.40 22.78 -10.91 24.17 -11.44 24.52 C -12.56 25.25 -12.67 25.65 -11.80 25.88 C -10.90 26.12 -9.25 25.78 -7.80 25.05 Z M 24.09 25.73 C 26.16 25.21 28.30 23.32 29.05 21.36 C 29.54 20.08 29.57 19.68 29.21 19.25 C 28.97 18.96 28.83 18.71 28.90 18.70 C 28.97 18.69 30.25 18.66 31.73 18.62 C 34.14 18.55 34.60 18.42 35.96 17.43 C 38.33 15.71 39.60 12.75 39.03 10.25 C 38.75 9.04 39.92 9.83 40.45 11.21 C 41.03 12.73 43.81 15.19 49.59 19.32 C 54.28 22.68 60 24.07 62.46 22.44 C 63.78 21.57 63.67 21.02 62.07 20.54 C 58.64 19.51 52.06 15.5 44.80 10.00 C 35.45 2.93 32.20 1.60 26.83 2.69 C 25.70 2.92 23.54 4.92 22.98 6.26 C 21.96 8.71 22.62 11.58 24.71 13.73 L 26.03 15.09 L 25.24 16.25 C 23.62 18.63 21.57 19.37 18.89 18.57 L 17.92 18.28 L 17.92 25.40 L 19.07 25.73 C 20.66 26.19 22.28 26.19 24.09 25.73 Z M 53.69 25.20 C 54.29 24.98 54.48 24.01 53.92 24.01 C 53.24 24.01 46.22 19.06 43.71 16.81 C 41.02 14.40 40.37 14.09 40.00 15.04 C 39.46 16.46 39.83 17.39 41.64 19.20 C 45.88 23.42 51.30 26.12 53.69 25.20 Z M -13.82 23.84 C -12.94 23.39 -10.99 22.11 -9.49 20.98 L -6.75 18.94 L -7.89 17.77 C -8.51 17.12 -9.15 16.60 -9.30 16.60 C -9.46 16.60 -10.42 17.35 -11.44 18.27 C -13.80 20.41 -16.41 22.30 -18.32 23.26 C -20.12 24.17 -20.22 24.62 -18.67 24.81 C -16.98 25.03 -15.60 24.75 -13.82 23.84 Z M -19.64 21.94 C -17.75 21.03 -9.94 16.08 -9.94 15.78 C -9.94 15.26 -11.12 12.37 -11.34 12.37 C -11.49 12.37 -13.66 13.90 -16.16 15.77 C -20.11 18.73 -24.97 21.54 -26.14 21.54 C -26.98 21.54 -26.44 22.25 -25.37 22.55 C -23.35 23.14 -21.82 22.98 -19.64 21.94 Z M 17.60 9.55 C 20.12 6.53 18.23 2.49 14.31 2.49 C 12.78 2.49 12.40 2.64 11.35 3.69 C 10.33 4.71 10.16 5.12 10.16 6.56 C 10.16 8.07 10.30 8.38 11.62 9.64 C 13.01 10.96 13.18 11.02 14.87 10.86 C 16.34 10.72 16.82 10.49 17.60 9.55 Z M 14.25 9.25 C 14.12 9.05 14.35 8.78 14.76 8.66 C 15.84 8.31 16.78 6.17 16.23 5.30 C 15.35 3.89 16.21 3.30 17.33 4.54 C 18.16 5.46 18.07 7.22 17.12 8.28 C 16.25 9.25 14.59 9.81 14.25 9.25 Z M 14.25 9.25"/></svg>
+    <div class="saluto">
+      <h1 id="saluto">Buongiorno, Federica</h1>
+      <p id="oggi"></p>
+    </div>
+    <div class="azioni">
+      <span class="modo demo" id="modo">DEMO</span>
+      <span class="stato" id="stato"></span>
+      <button class="btn on-band" id="aggiorna" type="button">Aggiorna</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="banner"></div>
+
+  <section class="card recap" aria-labelledby="t-recap">
+    <h2 id="t-recap" class="small muted" style="letter-spacing:.06em;text-transform:uppercase;font-size:.8rem">Il punto di oggi</h2>
+    <p class="testo" id="recap"></p>
+    <div class="contatori" id="contatori"></div>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="Sezioni">
+    <button role="tab" id="tab-posta" data-tab="posta" aria-selected="true">Posta</button>
+    <button role="tab" id="tab-calendario" data-tab="calendario" aria-selected="false">Calendario</button>
+    <button role="tab" id="tab-pratiche" data-tab="pratiche" aria-selected="false">Pratiche aperte</button>
+  </nav>
+
+  <section id="v-posta" class="posta" role="tabpanel" aria-labelledby="tab-posta">
+    <div class="lista">
+      <div class="filtri" id="filtri" role="group" aria-label="Filtra la posta"></div>
+      <div class="elenco" id="elenco"></div>
+    </div>
+    <article class="card dettaglio" id="dettaglio" aria-live="polite"></article>
+  </section>
+
+  <section id="v-calendario" class="card cal" role="tabpanel" aria-labelledby="tab-calendario" hidden></section>
+  <section id="v-pratiche" role="tabpanel" aria-labelledby="tab-pratiche" hidden></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Le mail vengono lette e le bozze scritte da Claude con il tuo account. Niente parte senza che tu prema "Invia" e confermi.</span>
+    <span>Su questo dispositivo restano solo le classificazioni e le bozze già preparate, per non rifarle ogni volta. <button class="link" id="pulisci" type="button">Cancella i dati salvati qui</button></span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+/* =====================================================================
+   SCRIVANIA – Dott.ssa Federica Spadazzi
+   Due modi:
+   - DEMO: mail e calendario inventati (sempre disponibile).
+   - LA MIA POSTA: legge Gmail e Google Calendar di chi apre la pagina
+     (connettori claude.ai), chiede a Claude classificazione e bozze,
+     invia solo su conferma esplicita.
+   ===================================================================== */
+const GMAIL = 'Gmail', CAL = 'Google Calendar';
+const QUERY_IN = 'in:inbox newer_than:21d -category:promotions -category:social -category:forums';
+const QUERY_SENT = 'in:sent newer_than:21d';
+const MAX_BOZZE_AUTOMATICHE = 8;
+const STORE = 'scrivania-spadazzi-v1';
+
+/* Informazioni dello studio che Claude usa per scrivere le risposte. */
+const STUDIO = `Dott.ssa Federica Spadazzi, medico chirurgo, specialista in Medicina Legale e delle Assicurazioni.
+Sedi: Studio di Fiano Romano, Via Tiberina 31/b (dietro la pasticceria Fieni, secondo piano), il giovedì mattina 9-14, tel. studio 333 1412965.
+Studio di Roma, Via Lombardia 30 (traversa di Via Veneto), giorni variabili; per Roma nessun numero di telefono, solo mail.
+Prenotazioni: dal link [LINK PRENOTAZIONE]. Prenotare entro le 18 del giorno prima; cambiare o disdire fino a 48 ore prima.
+Fondo spese alla visita (scalato dall'onorario finale; contanti, POS o bonifico): incidente lesioni lievi 100 €, lesioni gravi 300 €,
+invalidità civile / L.104 / accompagnamento 50 €, pensione INPS L.222/84 50 €, INAIL 100 €, polizza infortuni nessuno (si paga alla relazione),
+responsabilità sanitaria 500 €. Se paga direttamente l'avvocato, nessun fondo spese.
+Documenti da portare: documento d'identità, tessera sanitaria, tutta la documentazione clinica, per gli incidenti l'eventuale verbale.
+Mail dello studio: studiofedericaspadazzi@gmail.com.`;
+
+const CATEGORIE = ['Paziente', 'Avvocato', 'CAF', 'INPS/INAIL', 'Tribunale/CTU', 'Assicurazione', 'Colleghi', 'Università', 'Amministrazione', 'Altro'];
+const URG = { urgente: { r: 0, cls: 'urg', lab: 'URGENTE', c: 'var(--urg)' }, oggi: { r: 1, cls: 'oggi', lab: 'OGGI', c: 'var(--oggi)' },
+  settimana: { r: 2, cls: 'sett', lab: 'QUESTA SETTIMANA', c: 'var(--sett)' }, bassa: { r: 3, cls: '', lab: 'CON CALMA', c: 'var(--line)' }, nessuna: { r: 4, cls: '', lab: 'INFORMATIVA', c: 'var(--line)' } };
+const AZ = { rispondere: 'Da rispondere', attesa: 'Aspetti risposta', leggere: 'Da leggere', nessuna: 'Nessuna azione' };
+
+/* ---------- utilità ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+const fmtG = new Intl.DateTimeFormat('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
+const fmtGb = new Intl.DateTimeFormat('it-IT', { weekday: 'short', day: 'numeric', month: 'short' });
+const fmtO = new Intl.DateTimeFormat('it-IT', { hour: '2-digit', minute: '2-digit' });
+const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const isoLocal = d => iso(d) + 'T' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':00';
+const addD = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const oggi0 = () => { const x = new Date(); x.setHours(0, 0, 0, 0); return x; };
+function quando(ms) {
+  const d = new Date(ms), t0 = oggi0();
+  if (d >= t0) return fmtO.format(d);
+  if (d >= addD(t0, -1)) return 'ieri';
+  return fmtGb.format(d);
+}
+function toast(t) { const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => el.hidden = true, 4500); }
+
+/* ---------- stato ---------- */
+const S = {
+  modo: 'demo', threads: [], analisi: {}, bozze: {}, fatti: {}, eventi: [], aggiunti: {}, recap: '',
+  filtro: 'importanti', sel: null, tab: 'posta', lavoro: '', errori: {}, conferma: null, liveDisponibile: false, auto: false,
+};
+function carica() { try { const x = JSON.parse(localStorage.getItem(STORE) || '{}'); Object.assign(S, { analisi: x.analisi || {}, bozze: x.bozze || {}, fatti: x.fatti || {}, aggiunti: x.aggiunti || {}, auto: !!x.auto }); } catch (_) {} }
+function salva() { if (S.modo !== 'live') return; try { localStorage.setItem(STORE, JSON.stringify({ analisi: S.analisi, bozze: S.bozze, fatti: S.fatti, aggiunti: S.aggiunti, auto: S.auto })); } catch (_) {} }
+
+/* =====================================================================
+   DATI DI ESEMPIO (modo demo)
+   ===================================================================== */
+function demo() {
+  const t = oggi0(), h = (dg, hh, mm = 0) => { const x = addD(t, dg); x.setHours(hh, mm, 0, 0); return x.getTime(); };
+  const dd = n => iso(addD(t, n));
+  const th = [
+    { id: 'd1', fromName: 'Avv. Marco Bianchi', fromEmail: 'm.bianchi@studiolegale-esempio.it', subject: 'Rossi Mario – sinistro del 12/09: relazione medico-legale', date: h(0, 8, 12), unread: true, lastFromMe: false, count: 2,
+      body: [['Avv. Marco Bianchi', h(-6, 10), "Gentile Dottoressa,\nle confermo l'incarico per la valutazione del sig. Mario Rossi (sinistro del 12 settembre, trauma distorsivo cervicale). Le invio la documentazione clinica in allegato."],
+             ['Avv. Marco Bianchi', h(0, 8, 12), "Gentile Dottoressa,\nl'udienza è stata fissata per il 19 dicembre. Avrei bisogno della relazione medico-legale entro giovedì 18, così da depositarla in tempo. Mi conferma che riusciamo?\nCordiali saluti,\nAvv. Marco Bianchi"]] },
+    { id: 'd2', fromName: 'Dott. Paolo Neri (CTU)', fromEmail: 'p.neri.ctu@esempio.it', subject: 'Causa Verdi c/ Compagnia assicurativa – inizio operazioni peritali', date: h(-1, 17, 40), unread: true, lastFromMe: false, count: 1,
+      body: [['Dott. Paolo Neri', h(-1, 17, 40), "Gentili consulenti di parte,\ncomunico che le operazioni peritali avranno inizio lunedì alle ore 10:00 presso il mio studio in Via Esempio 12, Roma. Vi chiedo di confermare la presenza entro domani.\nDott. Paolo Neri, CTU"]] },
+    { id: 'd3', fromName: 'Giuseppe Conti', fromEmail: 'giuseppe.conti@esempio.it', subject: 'Documenti per la pratica INAIL', date: h(0, 7, 5), unread: true, lastFromMe: false, count: 2,
+      body: [['Giuseppe Conti', h(-3, 19), "Buonasera dottoressa, le ho mandato i referti della risonanza. Mi fa sapere se sono arrivati? Grazie"],
+             ['Giuseppe Conti', h(0, 7, 5), "Buongiorno, le riscrivo perché non ho avuto risposta. Ha ricevuto i documenti? Devo portare altro alla visita di giovedì?"]] },
+    { id: 'd4', fromName: 'Anna Ferri', fromEmail: 'anna.ferri@esempio.it', subject: 'Richiesta appuntamento per invalidità', date: h(-1, 12, 30), unread: false, lastFromMe: false, count: 1,
+      body: [['Anna Ferri', h(-1, 12, 30), "Buongiorno, il mio medico di base mi ha indicato lei per la domanda di invalidità civile per mia madre, che ha 84 anni. Come si fa a prendere un appuntamento? Quanto costa?\nGrazie, Anna Ferri"]] },
+    { id: 'd5', fromName: 'CAF UCI Fiano Romano', fromEmail: 'caf.fiano@esempio.it', subject: 'Elenco visite di giovedì pomeriggio', date: h(-1, 16), unread: false, lastFromMe: false, count: 1,
+      body: [['CAF UCI Fiano', h(-1, 16), "Buonasera dottoressa, le mandiamo l'elenco delle 6 visite di giovedì pomeriggio dalle 15:00. Nessuna novità rispetto alla settimana scorsa.\nCAF UCI"]] },
+    { id: 'd6', fromName: 'Ufficio sinistri – Compagnia assicurativa', fromEmail: 'sinistri@assicurazione-esempio.it', subject: 'Sinistro 2026/77812 – richiesta integrazione documentale', date: h(-2, 11), unread: false, lastFromMe: false, count: 1,
+      body: [['Ufficio sinistri', h(-2, 11), "Spett.le Dott.ssa Spadazzi,\nper la definizione del sinistro 2026/77812 (assicurata sig.ra Lucia Esposito) chiediamo copia della relazione medico-legale completa di allegati entro il 22 dicembre.\nDistinti saluti"]] },
+    { id: 'd7', fromName: 'Avv. Lucia Marini', fromEmail: 'l.marini@esempio.it', subject: 'Bozza relazione Esposito', date: h(-6, 18), unread: false, lastFromMe: true, count: 2,
+      body: [['Avv. Lucia Marini', h(-8, 9), "Dottoressa, quando pensa di inviarmi la bozza di relazione per la sig.ra Esposito?"],
+             ['Tu', h(-6, 18), "Gentile Avvocato, le invio in allegato la bozza. Attendo sue osservazioni prima di chiudere la versione definitiva.\nDott.ssa Federica Spadazzi"]] },
+    { id: 'd8', fromName: 'Laura Santoro', fromEmail: 'laura.santoro@esempio.it', subject: 'Non posso venire giovedì', date: h(-1, 21, 10), unread: true, lastFromMe: false, count: 1,
+      body: [['Laura Santoro', h(-1, 21, 10), "Buonasera, purtroppo giovedì non posso venire a Fiano per un problema di lavoro. Possiamo spostare alla settimana dopo? Scusi il disturbo."]] },
+    { id: 'd9', fromName: "Segreteria didattica – Università dell'Aquila", fromEmail: 'didattica@univ-esempio.it', subject: 'Calendario lezioni di gennaio', date: h(-2, 9), unread: false, lastFromMe: false, count: 1,
+      body: [['Segreteria didattica', h(-2, 9), "Gentile docente, in allegato il calendario delle lezioni di gennaio. La prima lezione del suo modulo è il 12 gennaio alle 14:00, aula 3."]] },
+    { id: 'd10', fromName: 'Newsletter medico-legale', fromEmail: 'news@esempio.it', subject: 'Le novità di dicembre', date: h(-1, 6), unread: false, lastFromMe: false, count: 1,
+      body: [['Newsletter', h(-1, 6), "Le novità di dicembre su tabelle e giurisprudenza."]] },
+  ];
+  const lun = (() => { let x = addD(t, 1); while (x.getDay() !== 1) x = addD(x, 1); return x; })();
+  const gio = (() => { let x = addD(t, 0); while (x.getDay() !== 4) x = addD(x, 1); return x; })();
+  const a = {
+    d1: { categoria: 'Avvocato', urgenza: 'urgente', azione: 'rispondere', pratica: 'ROSSI Mario – incidente stradale', riassunto: "L'avvocato chiede la relazione su Mario Rossi entro giovedì 18: l'udienza è il 19.", scadenze: [{ data: dd(6), ora: null, titolo: 'Consegna relazione Rossi all’Avv. Bianchi' }, { data: dd(7), ora: null, titolo: 'Udienza Rossi (Avv. Bianchi)' }] },
+    d2: { categoria: 'Tribunale/CTU', urgenza: 'urgente', azione: 'rispondere', pratica: 'VERDI – causa c/ assicurazione', riassunto: 'Il CTU fissa le operazioni peritali lunedì alle 10 e chiede conferma della tua presenza entro domani.', scadenze: [{ data: iso(lun), ora: '10:00', titolo: 'Operazioni peritali causa Verdi (CTU Neri), Via Esempio 12' }] },
+    d3: { categoria: 'Paziente', urgenza: 'oggi', azione: 'rispondere', pratica: 'CONTI Giuseppe – INAIL', riassunto: 'Ti ha scritto due volte: chiede se hai ricevuto i referti e cosa portare alla visita di giovedì.', scadenze: [] },
+    d4: { categoria: 'Paziente', urgenza: 'settimana', azione: 'rispondere', pratica: 'FERRI (madre) – invalidità civile', riassunto: 'La figlia chiede come prenotare la visita di invalidità per la madre di 84 anni e quanto costa.', scadenze: [] },
+    d5: { categoria: 'CAF', urgenza: 'bassa', azione: 'leggere', pratica: null, riassunto: 'Giovedì dalle 15 ci sono 6 visite al CAF, nessuna novità.', scadenze: [{ data: iso(gio), ora: '15:00', titolo: 'Visite CAF UCI Fiano (6)' }] },
+    d6: { categoria: 'Assicurazione', urgenza: 'settimana', azione: 'rispondere', pratica: 'ESPOSITO Lucia – sinistro', riassunto: 'La compagnia chiede la relazione Esposito con gli allegati entro il 22 dicembre.', scadenze: [{ data: dd(10), ora: null, titolo: 'Invio relazione Esposito alla compagnia' }] },
+    d7: { categoria: 'Avvocato', urgenza: 'settimana', azione: 'attesa', pratica: 'ESPOSITO Lucia – sinistro', riassunto: "Hai mandato la bozza 6 giorni fa e l'avvocato non ha ancora risposto.", scadenze: [] },
+    d8: { categoria: 'Paziente', urgenza: 'oggi', azione: 'rispondere', pratica: null, riassunto: 'Non può venire giovedì a Fiano e chiede di spostare alla settimana dopo.', scadenze: [] },
+    d9: { categoria: 'Università', urgenza: 'bassa', azione: 'leggere', pratica: null, riassunto: 'La prima lezione di gennaio è il 12 alle 14:00, aula 3.', scadenze: [{ data: iso(new Date(t.getMonth() === 11 ? t.getFullYear() + 1 : t.getFullYear(), 0, 12)), ora: '14:00', titolo: "Lezione all'Università dell'Aquila, aula 3" }] },
+    d10: { categoria: 'Altro', urgenza: 'nessuna', azione: 'nessuna', pratica: null, riassunto: 'Newsletter, nessuna azione.', scadenze: [] },
+  };
+  const firma = '\n\nCordiali saluti,\nDott.ssa Federica Spadazzi';
+  const b = {
+    d1: { testo: "Gentile Avvocato,\nla ringrazio per l'aggiornamento. Le confermo che le invierò la relazione medico-legale sul sig. Rossi entro giovedì 18 dicembre, in tempo per l'udienza del 19." + firma, note: 'Controlla di avere tutti i documenti del sig. Rossi prima di confermare la data.' },
+    d2: { testo: "Gentile Dottore,\nconfermo la mia presenza alle operazioni peritali di lunedì alle ore 10:00 presso il suo studio, in qualità di consulente di parte." + firma, note: '' },
+    d3: { testo: "Gentile sig. Conti,\nmi scusi per l'attesa: ho ricevuto i referti della risonanza, grazie. Per la visita di giovedì porti con sé un documento d'identità, la tessera sanitaria e tutta la documentazione clinica relativa all'infortunio, compresa la documentazione INAIL in suo possesso." + firma, note: '' },
+    d4: { testo: "Gentile sig.ra Ferri,\nla ringrazio per avermi contattata. Può prenotare la visita per sua madre direttamente da questo link: [LINK PRENOTAZIONE], scegliendo la sede e l'orario che preferisce.\nPer la domanda o l'aggravamento di invalidità civile è previsto un fondo spese di 50 €, da versare il giorno della visita (contanti, POS o bonifico) e scalato dall'onorario finale.\nAlla visita porti un documento d'identità, la tessera sanitaria e tutta la documentazione clinica di sua madre. Se sua madre ha difficoltà a spostarsi, mi scriva: valutiamo una visita a domicilio." + firma, note: '' },
+    d6: { testo: "Spett.le Ufficio sinistri,\nin riferimento al sinistro 2026/77812 (assicurata sig.ra Lucia Esposito), vi invierò la relazione medico-legale completa di allegati entro il 22 dicembre.\n[DA COMPLETARE: verificare con l'Avv. Marini se la relazione è definitiva]" + '\n\nDistinti saluti,\nDott.ssa Federica Spadazzi', note: "La relazione aspetta ancora le osservazioni dell'Avv. Marini." },
+    d7: { testo: "Gentile Avvocato,\nle scrivo per sapere se ha avuto modo di leggere la bozza di relazione sulla sig.ra Esposito. La compagnia mi chiede la versione definitiva entro il 22 dicembre." + firma, note: 'Sollecito pronto: invialo se vuoi ricordarglielo.' },
+    d8: { testo: "Gentile sig.ra Santoro,\nnessun problema. Può disdire e scegliere un nuovo orario dal link che trova nella mail di conferma della prenotazione, oppure da qui: [LINK PRENOTAZIONE]. A Fiano ricevo il giovedì mattina." + firma, note: '' },
+  };
+  const evDemo = [
+    { id: 'e1', titolo: 'Studio Fiano', inizio: new Date(gio.getTime()).setHours(9, 0, 0, 0), fine: new Date(gio.getTime()).setHours(14, 0, 0, 0), luogo: 'Via Tiberina 31/b' },
+    { id: 'e2', titolo: 'Studio Roma', inizio: h(1, 15), fine: h(1, 18), luogo: 'Via Lombardia 30' },
+    { id: 'e3', titolo: 'Visita INPS (commissione)', inizio: h(2, 9, 30), fine: h(2, 11), luogo: 'INPS Roma' },
+  ];
+  const threads = th.map(x => ({ id: x.id, lastMsgId: x.id + '-m' + x.body.length, fromName: x.fromName, fromEmail: x.fromEmail, subject: x.subject, snippet: x.body.at(-1)[2].slice(0, 140),
+    date: x.date, unread: x.unread, lastFromMe: x.lastFromMe, count: x.count,
+    messages: x.body.map(([chi, ms, testo]) => ({ from: chi, date: ms, body: testo, fromMe: chi === 'Tu' })) }));
+  const recap = "Due cose urgenti: l'Avv. Bianchi vuole la relazione su Mario Rossi entro giovedì 18 (udienza il 19), e il CTU Neri aspetta entro domani la conferma per le operazioni peritali di lunedì alle 10. Il sig. Conti ti ha scritto due volte per i referti INAIL e la sig.ra Santoro chiede di spostare la visita di giovedì. Aspetti ancora la risposta dell'Avv. Marini sulla bozza Esposito, che serve alla compagnia entro il 22. Le bozze di risposta sono pronte.";
+  return { threads, analisi: a, bozze: Object.fromEntries(Object.entries(b).map(([k, v]) => [k, { testo: v.testo, note: v.note, per: threads.find(x => x.id === k).lastMsgId }])), eventi: evDemo, recap };
+}
+
+/* =====================================================================
+   POSTA VERA: Gmail + Claude
+   ===================================================================== */
+let MCP = null, SAMPLE = null;
+const copiaErrore = (e, servizio) => ({
+  needs_reauth: `${servizio} va ricollegato: claude.ai → Impostazioni → Connettori.`,
+  server_not_connected: `${servizio} non è collegato al tuo Claude: claude.ai → Impostazioni → Connettori.`,
+  selection_required: `Hai più account ${servizio}: scegli quale usare quando Claude te lo chiede.`,
+  not_in_manifest: `Non hai dato a questa pagina il permesso di usare ${servizio}.`,
+  approval_required: `Serve il tuo permesso per usare ${servizio}: premi di nuovo il pulsante e consenti.`,
+  blocked_by_policy: `${servizio} non è disponibile per questa pagina.`,
+  server_unavailable: `${servizio} non risponde in questo momento. Riprova tra poco.`,
+  not_granted: 'Non hai dato il permesso a Claude per questa pagina.',
+  rate_limited: 'Troppe richieste a Claude in poco tempo: riprova tra qualche minuto.',
+  sampling_disabled: 'Claude non è disponibile per questo account.',
+  held_export: e.message || `${servizio} non è utilizzabile da questa pagina.`,
+}[e?.code] || `Qualcosa non è andato con ${servizio}${e?.message ? ': ' + e.message : ''}.`);
+
+function normalizza(t) {
+  const m = (t.messages || []).at(-1) || {};
+  const nomi = m.addressDisplayNames || [];
+  const fromEmail = m.sender || '';
+  const fromName = (nomi.find(x => x.emailAddress === fromEmail) || {}).displayName || fromEmail;
+  const labels = m.labelIds || [];
+  return { id: t.id, lastMsgId: m.id, fromName, fromEmail, subject: m.subject || '(senza oggetto)', snippet: (m.snippet || '').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&'),
+    date: Number(m.internalDate) || Date.parse(m.date) || 0, unread: labels.includes('UNREAD'), lastFromMe: labels.includes('SENT'), count: t.messageCount || (t.messages || []).length,
+    to: (m.toRecipients || []).join(', '), messages: null };
+}
+function pulisciCorpo(s) {
+  s = String(s || '');
+  const tagli = [/\n\s*On .{5,200} wrote:\s*\n/i, /\n\s*Il giorno .{5,200} ha scritto:\s*\n/i, /\n\s*Il .{5,200} ha scritto:\s*\n/i, /\n-{2,}\s*Original Message/i, /\n-{2,}\s*Messaggio originale/i];
+  for (const r of tagli) { const m = s.match(r); if (m) s = s.slice(0, m.index); }
+  return s.split('\n').filter(l => !/^\s*>/.test(l)).join('\n').replace(/\n{3,}/g, '\n\n').trim().slice(0, 4000);
+}
+async function cercaThread(query, n) {
+  const r = await MCP.callTool(GMAIL, 'search_threads', { query, pageSize: n, view: 'THREAD_VIEW_SUMMARY' });
+  return (r.payload?.threads || []).map(normalizza);
+}
+async function leggiThread(t) {
+  if (t.messages) return t;
+  const r = await MCP.callTool(GMAIL, 'get_thread', { threadId: t.id, messageFormat: 'PLAIN_TEXT' });
+  const msgs = (r.payload?.messages || []).slice(-6);
+  t.messages = msgs.map(m => {
+    const nomi = m.addressDisplayNames || [];
+    const chi = (nomi.find(x => x.emailAddress === m.sender) || {}).displayName || m.sender || '';
+    return { from: (m.labelIds || []).includes('SENT') ? 'Tu' : chi, date: Number(m.internalDate) || Date.parse(m.date) || 0, body: pulisciCorpo(m.plaintextBody || m.snippet), fromMe: (m.labelIds || []).includes('SENT') };
+  });
+  if (t.messages.length) t.lastMsgId = msgs.at(-1).id || t.lastMsgId;
+  return t;
+}
+
+function promptClassifica(lista) {
+  return `Sei l'assistente della ${STUDIO.split('\n')[0]}
+Oggi è ${fmtG.format(new Date())} (${iso(new Date())}).
+Classifica queste conversazioni della sua casella. Per ciascuna restituisci un oggetto con:
+- "id": l'id ricevuto
+- "categoria": una tra ${CATEGORIE.join(', ')}
+- "urgenza": "urgente" (scadenze entro 48 ore: udienze, CTU, termini, visite fissate; chi ha già sollecitato; tribunali e avvocati con un termine), "oggi" (da sbrigare oggi), "settimana", "bassa", "nessuna" (newsletter, notifiche automatiche, ricevute, pubblicità)
+- "azione": "rispondere" (qualcuno aspetta una sua risposta), "attesa" (l'ultimo messaggio è suo e aspetta una risposta altrui), "leggere" (solo da leggere), "nessuna"
+- "riassunto": una frase in italiano semplice, rivolta a lei con il "tu", che dica cosa serve
+- "pratica": "COGNOME Nome – tipo di pratica" se riconoscibile un paziente o una causa, altrimenti null
+- "scadenze": date FUTURE citate: [{"data":"AAAA-MM-GG","ora":"HH:MM" o null,"titolo":"breve"}], altrimenti []
+Non inventare date o nomi che non ci sono.
+Rispondi solo con un array JSON.
+
+Conversazioni:
+${JSON.stringify(lista)}`;
+}
+function promptBozza(t, a, istruzione, precedente) {
+  const conv = (t.messages || []).map(m => `--- ${m.fromMe ? 'Federica' : m.from} (${new Date(m.date).toLocaleString('it-IT')}):\n${m.body}`).join('\n\n');
+  return `Sei l'assistente della Dott.ssa Federica Spadazzi e scrivi in bozza la sua risposta a questa conversazione email.
+Informazioni sullo studio, da usare solo se servono:
+${STUDIO}
+
+Regole:
+- italiano corretto, cortese e professionale, breve e chiaro; "Lei" con i pazienti; "Gentile Avvocato", "Gentile Dottore" con i professionisti;
+- ${a?.azione === 'attesa' ? "l'ultimo messaggio è suo: scrivi un sollecito garbato" : "rispondi all'ultimo messaggio ricevuto"};
+- non inventare fatti, date, cifre o impegni: se manca un dato scrivi [DA COMPLETARE: cosa manca];
+- se chiedono un appuntamento, indica il link [LINK PRENOTAZIONE];
+- chiudi con "Cordiali saluti," e "Dott.ssa Federica Spadazzi".
+${precedente ? `\nBozza attuale:\n${precedente}\n\nModifica richiesta da Federica: ${istruzione}\n` : ''}
+Rispondi solo con un oggetto JSON: {"bozza": "testo della mail", "riassunto": "una frase per Federica", "note": "eventuale avvertenza per Federica, oppure stringa vuota", "scadenze": [{"data":"AAAA-MM-GG","ora":"HH:MM" o null,"titolo":"breve"}]}
+
+Oggetto: ${t.subject}
+Conversazione (dalla più vecchia):
+${conv}`;
+}
+
+async function aggiornaLive() {
+  if (!MCP || !SAMPLE) return;
+  if (S.modo !== 'live') { /* via i dati della demo, si riparte da quelli salvati per la posta vera */
+    Object.assign(S, { analisi: {}, bozze: {}, fatti: {}, aggiunti: {}, threads: [], recap: '', eventi: [], sel: null, conferma: null });
+    carica();
+  }
+  S.modo = 'live'; S.errori = {}; S.auto = true; salva();
+  lavoro('Leggo la posta…'); render();
+  try {
+    const [a, b] = await Promise.all([cercaThread(QUERY_IN, 40), cercaThread(QUERY_SENT, 20).catch(() => [])]);
+    const mappa = new Map();
+    for (const t of [...a, ...b]) if (!mappa.has(t.id) || mappa.get(t.id).date < t.date) mappa.set(t.id, t);
+    S.threads = [...mappa.values()].sort((x, y) => y.date - x.date);
+  } catch (e) {
+    S.errori.posta = copiaErrore(e, 'Gmail'); lavoro(''); render(); return;
+  }
+  render();
+  caricaCalendario();
+  /* 1. classificazione delle conversazioni nuove (una sola chiamata ogni 20) */
+  const nuove = S.threads.filter(t => S.analisi[t.id]?.per !== t.lastMsgId);
+  for (let i = 0; i < nuove.length; i += 20) {
+    const blocco = nuove.slice(i, i + 20);
+    lavoro(`Claude legge e ordina ${nuove.length} conversazioni…`);
+    try {
+      const lista = blocco.map(t => ({ id: t.id, da: t.fromName + ' <' + t.fromEmail + '>', oggetto: t.subject, anteprima: t.snippet, data: new Date(t.date).toISOString().slice(0, 16), ultimo_messaggio_suo: t.lastFromMe, non_letta: t.unread, messaggi: t.count }));
+      const out = await SAMPLE.json(promptClassifica(lista), { modelTier: 'default' });
+      for (const x of Array.isArray(out) ? out : []) {
+        const t = blocco.find(y => y.id === String(x.id)); if (!t) continue;
+        S.analisi[t.id] = { per: t.lastMsgId, categoria: CATEGORIE.includes(x.categoria) ? x.categoria : 'Altro', urgenza: URG[x.urgenza] ? x.urgenza : 'bassa',
+          azione: AZ[x.azione] ? x.azione : 'leggere', riassunto: String(x.riassunto || ''), pratica: x.pratica ? String(x.pratica) : null,
+          scadenze: Array.isArray(x.scadenze) ? x.scadenze.filter(s => /^\d{4}-\d{2}-\d{2}$/.test(s?.data)).map(s => ({ data: s.data, ora: /^\d{2}:\d{2}$/.test(s.ora) ? s.ora : null, titolo: String(s.titolo || '') })) : [] };
+      }
+      salva(); render();
+    } catch (e) { S.errori.claude = copiaErrore(e, 'Claude'); render(); break; }
+  }
+  /* 2. il punto di oggi */
+  lavoro('Preparo il punto di oggi…');
+  try {
+    const att = visibili().filter(t => ['rispondere', 'attesa'].includes(A(t).azione) || ['urgente', 'oggi'].includes(A(t).urgenza)).slice(0, 25)
+      .map(t => `- [${A(t).urgenza}/${A(t).azione}] ${t.fromName}: ${A(t).riassunto}`).join('\n');
+    const { text } = await SAMPLE(`Scrivi per la Dott.ssa Federica Spadazzi il punto della mattina sulla sua posta: 3-5 frasi in italiano, con il "tu", calde ma asciutte. Prima le urgenze con le scadenze, poi a chi deve rispondere, poi chi aspetta da lei o da cui aspetta. Niente elenchi puntati, niente saluti.\n\n${att || 'Nessuna conversazione da gestire.'}`, { modelTier: 'quick', cache: { gcTime: 3600000 } });
+    S.recap = text.trim();
+  } catch (e) { S.recap = ''; }
+  render();
+  /* 3. bozze pronte per le più importanti */
+  const daFare = visibili().filter(t => ['rispondere', 'attesa'].includes(A(t).azione) && !S.fatti[t.id] && S.bozze[t.id]?.per !== t.lastMsgId)
+    .sort(ordina).slice(0, MAX_BOZZE_AUTOMATICHE);
+  for (let i = 0; i < daFare.length; i++) {
+    lavoro(`Preparo le bozze (${i + 1} di ${daFare.length})…`);
+    try { await preparaBozza(daFare[i]); } catch (e) { if (['not_granted', 'sampling_disabled', 'rate_limited'].includes(e?.code)) { S.errori.claude = copiaErrore(e, 'Claude'); break; } }
+    render();
+  }
+  lavoro(''); S.ultimo = Date.now(); render();
+}
+async function preparaBozza(t, istruzione, precedente) {
+  await leggiThread(t);
+  const out = await SAMPLE.json(promptBozza(t, A(t), istruzione, precedente), istruzione ? { cache: false } : { modelTier: 'default' });
+  const b = { testo: String(out?.bozza || ''), note: String(out?.note || ''), per: t.lastMsgId };
+  if (!b.testo) throw { code: 'empty_completion' };
+  S.bozze[t.id] = b;
+  if (out?.riassunto && S.analisi[t.id]) S.analisi[t.id].riassunto = String(out.riassunto);
+  if (Array.isArray(out?.scadenze) && S.analisi[t.id]) {
+    const nuove = out.scadenze.filter(s => /^\d{4}-\d{2}-\d{2}$/.test(s?.data)).map(s => ({ data: s.data, ora: /^\d{2}:\d{2}$/.test(s.ora) ? s.ora : null, titolo: String(s.titolo || '') }));
+    if (nuove.length) S.analisi[t.id].scadenze = nuove;
+  }
+  salva();
+}
+async function caricaCalendario() {
+  try {
+    const da = new Date(), a = addD(oggi0(), 31);
+    const r = await MCP.callTool(CAL, 'list_events', { startTime: isoLocal(da), endTime: isoLocal(a), orderBy: 'startTime', pageSize: 100 });
+    const p = r.payload || {};
+    const items = p.events || p.items || [];
+    S.eventi = items.map(e => {
+      const s = e.start?.dateTime || e.start?.date || e.startTime || e.start;
+      const f = e.end?.dateTime || e.end?.date || e.endTime || e.end;
+      return { id: e.id, titolo: e.summary || '(senza titolo)', inizio: Date.parse(s), fine: Date.parse(f), tuttoIlGiorno: !!(e.start?.date && !e.start?.dateTime), luogo: e.location || '' };
+    }).filter(e => !isNaN(e.inizio));
+    delete S.errori.calendario;
+  } catch (e) { S.errori.calendario = copiaErrore(e, 'Google Calendar'); }
+  render();
+}
+
+/* =====================================================================
+   VISTA
+   ===================================================================== */
+const A = t => S.analisi[t.id] || { categoria: 'Altro', urgenza: 'bassa', azione: 'leggere', riassunto: t.snippet, pratica: null, scadenze: [], provvisoria: true };
+const fatto = t => S.fatti[t.id] === t.lastMsgId;
+const visibili = () => S.threads;
+const ordina = (x, y) => (URG[A(x).urgenza].r - URG[A(y).urgenza].r) || (y.date - x.date);
+function lavoro(t) { S.lavoro = t; }
+
+function tutteLeScadenze() {
+  const out = [];
+  for (const t of S.threads) for (const s of A(t).scadenze || []) {
+    const ms = Date.parse(s.data + 'T' + (s.ora || '09:00') + ':00');
+    if (isNaN(ms) || ms < oggi0().getTime()) continue;
+    out.push({ ...s, ms, thread: t, chiave: t.id + '|' + s.data + '|' + s.titolo });
+  }
+  return out.sort((a, b) => a.ms - b.ms);
+}
+function conteggi() {
+  const aperti = S.threads.filter(t => !fatto(t));
+  const set7 = addD(oggi0(), 8).getTime();
+  return {
+    urgenti: aperti.filter(t => A(t).urgenza === 'urgente').length,
+    rispondere: aperti.filter(t => A(t).azione === 'rispondere').length,
+    attesa: aperti.filter(t => A(t).azione === 'attesa').length,
+    scadenze: tutteLeScadenze().filter(s => s.ms < set7).length,
+  };
+}
+const FILTRI = [
+  ['importanti', 'Da gestire', t => !fatto(t) && (['rispondere', 'attesa'].includes(A(t).azione) || ['urgente', 'oggi'].includes(A(t).urgenza))],
+  ['urgenti', 'Urgenti', t => !fatto(t) && A(t).urgenza === 'urgente'],
+  ['rispondere', 'Da rispondere', t => !fatto(t) && A(t).azione === 'rispondere'],
+  ['attesa', 'Aspetti risposta', t => !fatto(t) && A(t).azione === 'attesa'],
+  ['altre', 'Da leggere', t => !fatto(t) && ['leggere', 'nessuna'].includes(A(t).azione)],
+  ['fatte', 'Già fatte', t => fatto(t)],
+];
+
+function render() {
+  const ora = new Date().getHours();
+  $('#saluto').textContent = (ora < 13 ? 'Buongiorno' : ora < 18 ? 'Buon pomeriggio' : 'Buonasera') + ', Federica';
+  $('#oggi').textContent = fmtG.format(new Date());
+  const m = $('#modo'); m.textContent = S.modo === 'live' ? 'LA TUA POSTA' : 'DEMO'; m.className = 'modo ' + (S.modo === 'live' ? 'live' : 'demo');
+  $('#stato').innerHTML = S.lavoro ? `<span class="avanzamento" style="color:inherit"><span class="giro"></span>${esc(S.lavoro)}</span>` : S.ultimo ? 'Aggiornato alle ' + fmtO.format(new Date(S.ultimo)) : '';
+  $('#aggiorna').hidden = S.modo !== 'live'; $('#aggiorna').disabled = !!S.lavoro;
+  renderBanner(); renderRecap(); renderTabs(); renderPosta(); renderCalendario(); renderPratiche();
+}
+function renderBanner() {
+  let h = '';
+  if (S.modo === 'demo') {
+    h += `<div class="banner demo"><div><b>Questa è una demo con mail inventate.</b> ${S.liveDisponibile
+      ? 'Quando vuoi, collega la tua posta: Claude legge le mail di Gmail, le ordina e prepara le risposte. Niente parte senza la tua conferma.'
+      : 'Per usarla con la tua posta va aperta dal tuo account Claude, con Gmail e Google Calendar collegati.'}</div>
+      ${S.liveDisponibile ? '<button class="btn primary" type="button" data-act="live">Collega la mia posta</button>' : ''}</div>`;
+  }
+  for (const [k, v] of Object.entries(S.errori)) h += `<div class="banner err" role="alert"><div><b>${esc({ posta: 'Posta', calendario: 'Calendario', claude: 'Claude' }[k])}:</b> ${esc(v)}</div><button class="btn" type="button" data-act="riprova">Riprova</button></div>`;
+  $('#banner').innerHTML = h; $('#banner').style.display = h ? 'grid' : 'none'; $('#banner').style.gap = '10px';
+}
+function renderRecap() {
+  const r = $('#recap');
+  if (S.recap) { r.textContent = S.recap; r.className = 'testo'; }
+  else { r.textContent = S.lavoro ? 'Sto leggendo la posta: tra poco qui trovi il punto della giornata.' : 'Nessun riepilogo per ora.'; r.className = 'testo attesa'; }
+  const c = conteggi();
+  const voci = [['urgenti', 'urg', c.urgenti, 'urgenti'], ['rispondere', 'risp', c.rispondere, 'a cui rispondere'], ['attesa', 'att', c.attesa, 'aspetti una risposta'], ['scadenze', 'scad', c.scadenze, 'scadenze nei prossimi 7 giorni']];
+  $('#contatori').innerHTML = voci.map(([k, cls, n, lab]) => `<button class="cont ${cls}" type="button" data-cont="${k}" aria-pressed="${(k === 'scadenze' ? S.tab === 'calendario' : S.tab === 'posta' && S.filtro === k)}"><b>${n}</b><span>${lab}</span></button>`).join('');
+}
+function renderTabs() {
+  document.querySelectorAll('[role=tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === S.tab)));
+  $('#v-posta').hidden = S.tab !== 'posta'; $('#v-calendario').hidden = S.tab !== 'calendario'; $('#v-pratiche').hidden = S.tab !== 'pratiche';
+}
+function rigaThread(t) {
+  const a = A(t), u = URG[a.urgenza], b = S.bozze[t.id];
+  return `<button class="riga ${fatto(t) ? 'fatta' : ''}" type="button" data-sel="${esc(t.id)}" aria-current="${S.sel === t.id}" style="--c:${u.c}">
+    <span class="r1"><span class="chi ${t.unread ? 'nl' : ''}">${esc(t.fromName)}</span><span class="quando">${esc(quando(t.date))}</span></span>
+    <span class="ogg">${esc(t.subject)}</span>
+    <span class="sint">${esc(a.riassunto || t.snippet)}</span>
+    <span class="chips">${u.cls ? `<span class="chip ${u.cls}">${u.lab}</span>` : ''}<span class="chip">${esc(a.categoria)}</span>${a.azione === 'attesa' ? '<span class="chip sett">ASPETTI RISPOSTA</span>' : ''}${b && b.per === t.lastMsgId && !fatto(t) ? '<span class="chip ok">BOZZA PRONTA</span>' : ''}${fatto(t) ? '<span class="chip ok">FATTO</span>' : ''}${a.provvisoria && S.modo === 'live' ? '<span class="chip">IN LETTURA…</span>' : ''}</span>
+  </button>`;
+}
+function renderPosta() {
+  const f = FILTRI.find(x => x[0] === S.filtro) || FILTRI[0];
+  $('#filtri').innerHTML = FILTRI.map(([k, lab, fn]) => `<button type="button" data-filtro="${k}" aria-pressed="${k === S.filtro}">${lab} (${S.threads.filter(fn).length})</button>`).join('');
+  const lista = S.threads.filter(f[2]).sort(ordina);
+  $('#elenco').innerHTML = lista.length ? lista.map(rigaThread).join('') : `<div class="card vuoto">${S.lavoro && !S.threads.length ? 'Sto leggendo la posta…' : 'Niente qui. Ottimo.'}</div>`;
+  $('#v-posta').classList.toggle('aperta', !!S.sel);
+  renderDettaglio();
+}
+function renderDettaglio() {
+  const el = $('#dettaglio');
+  const t = S.threads.find(x => x.id === S.sel);
+  if (!t) { el.innerHTML = `<div class="vuoto">Scegli una mail dall'elenco: qui trovi il riassunto, la bozza di risposta già pronta e le date da segnare.</div>`; return; }
+  const a = A(t), u = URG[a.urgenza], b = S.bozze[t.id], bozzaValida = b && b.per === t.lastMsgId;
+  const conf = S.conferma && S.conferma.id === t.id;
+  el.innerHTML = `
+    <button class="link indietro" type="button" data-act="chiudi">← Torna all'elenco</button>
+    <div class="testa">
+      <div class="chips">${u.cls ? `<span class="chip ${u.cls}">${u.lab}</span>` : ''}<span class="chip">${esc(a.categoria)}</span><span class="chip">${esc(AZ[a.azione])}</span>${a.pratica ? `<span class="chip">${esc(a.pratica)}</span>` : ''}</div>
+      <h2>${esc(t.subject)}</h2>
+      <p class="muted small">${t.lastFromMe ? 'Ultimo messaggio: tuo' : 'Da ' + esc(t.fromName) + (t.fromEmail ? ' · ' + esc(t.fromEmail) : '')} · ${esc(fmtG.format(new Date(t.date)))}, ${esc(fmtO.format(new Date(t.date)))}</p>
+    </div>
+    <div class="inbreve"><span class="tit">In breve</span><p>${esc(a.riassunto || t.snippet)}</p>${bozzaValida && b.note ? `<p class="small"><b>Nota:</b> ${esc(b.note)}</p>` : ''}</div>
+    ${(a.scadenze || []).length ? `<div class="scadenze"><span class="small muted"><b>Date in questa mail</b></span>${a.scadenze.map(s => scadHtml(s, t)).join('')}</div>` : ''}
+    ${['rispondere', 'attesa'].includes(a.azione) || bozzaValida ? `<div class="bozza">
+      <label for="testo-bozza"><b>${a.azione === 'attesa' ? 'Sollecito pronto' : 'Risposta pronta'}</b> <span class="a">· a ${esc(t.lastFromMe ? (t.to || 'destinatario') : t.fromName)}. Puoi modificarla qui.</span></label>
+      ${bozzaValida ? `<textarea id="testo-bozza" data-bozza="${esc(t.id)}">${esc(b.testo)}</textarea>`
+        : `<div class="inbreve"><span class="avanzamento">${S.lavorandoBozza === t.id ? '<span class="giro"></span>Claude sta scrivendo la bozza…' : 'Bozza non ancora pronta.'}</span>${S.lavorandoBozza === t.id ? '' : '<button class="btn" type="button" data-act="bozza">Prepara la bozza</button>'}</div>`}
+      ${bozzaValida ? `<div class="ritocchi" aria-label="Chiedi a Claude di cambiarla">
+          ${['Più breve', 'Più formale', 'Proponi un appuntamento', 'Chiedi i documenti mancanti'].map(x => `<button type="button" data-ritocco="${x}">${x}</button>`).join('')}
+          <input id="ritocco-libero" type="text" placeholder="Oppure scrivi cosa cambiare…" aria-label="Cosa cambiare nella bozza">
+          <button type="button" data-act="ritocco">Rifai</button>
+        </div>
+        ${conf ? `<div class="conferma" role="alertdialog" aria-labelledby="c-t"><b id="c-t">Inviare la risposta a ${esc(t.fromName)}?</b><span class="small muted">Parte dalla tua casella Gmail, nella stessa conversazione. ${/\[DA COMPLETARE|\[LINK PRENOTAZIONE\]/.test($('#testo-bozza')?.value || b.testo) ? '<b style="color:var(--urg)">Attenzione: nella bozza ci sono ancora parti tra parentesi quadre da completare.</b>' : ''}</span>
+          <div class="azioni-bozza"><button class="btn ok" type="button" data-act="invia-ok">Sì, invia</button><button class="btn" type="button" data-act="invia-no">Annulla</button></div></div>`
+        : `<div class="azioni-bozza"><button class="btn primary" type="button" data-act="invia">Invia</button><button class="btn" type="button" data-act="bozza-gmail">Salva in Gmail come bozza</button><button class="btn" type="button" data-act="fatto">${fatto(t) ? 'Rimetti tra le cose da fare' : 'Segna come fatto'}</button></div>`}` : ''}
+    </div>` : `<div class="azioni-bozza"><button class="btn" type="button" data-act="fatto">${fatto(t) ? 'Rimetti tra le cose da fare' : 'Segna come fatto'}</button><button class="btn" type="button" data-act="bozza">Prepara comunque una risposta</button></div>`}
+    <details class="conv" ${t.messages && t.messages.length < 3 ? 'open' : ''}><summary>Conversazione (${t.count} ${t.count === 1 ? 'messaggio' : 'messaggi'})</summary>
+      ${t.messages ? t.messages.map(m => `<div class="msg ${m.fromMe ? 'mio' : ''}"><div class="mh"><b>${esc(m.fromMe ? 'Tu' : m.from)}</b> · ${esc(fmtGb.format(new Date(m.date)))} ${esc(fmtO.format(new Date(m.date)))}</div><pre>${esc(m.body)}</pre></div>`).join('')
+        : `<p class="muted small" style="margin-top:8px">${esc(t.snippet)}</p><button class="link" type="button" data-act="leggi">Mostra tutta la conversazione</button>`}
+    </details>`;
+}
+function scadHtml(s, t) {
+  const chiave = t.id + '|' + s.data + '|' + s.titolo;
+  const d = new Date(s.data + 'T' + (s.ora || '09:00') + ':00');
+  return `<div class="scad"><span><b>${esc(fmtGb.format(d))}${s.ora ? ' ' + esc(s.ora) : ''}</b> · ${esc(s.titolo)}</span>${S.aggiunti[chiave] ? '<span class="chip ok">IN CALENDARIO</span>' : `<button class="btn" type="button" data-addcal="${esc(chiave)}">Aggiungi al calendario</button>`}</div>`;
+}
+function renderCalendario() {
+  const el = $('#v-calendario');
+  const t0 = oggi0(), giorni = [];
+  for (let i = 0; i < 31; i++) giorni.push(addD(t0, i));
+  const scad = tutteLeScadenze();
+  const per = d => {
+    const k = iso(d);
+    const ev = S.eventi.filter(e => iso(new Date(e.inizio)) === k).map(e => ({ tipo: 'cal', ms: e.inizio, ora: e.tuttoIlGiorno ? 'tutto il giorno' : fmtO.format(new Date(e.inizio)), titolo: e.titolo, sub: e.luogo }));
+    const ms = scad.filter(s => s.data === k).map(s => ({ tipo: 'mail', ms: s.ms, ora: s.ora || '—', titolo: s.titolo, sub: 'dalla mail di ' + s.thread.fromName, s }));
+    return [...ev, ...ms].sort((a, b) => a.ms - b.ms);
+  };
+  const sett = giorni.slice(0, 7);
+  const agenda = giorni.map(d => ({ d, voci: per(d) })).filter(x => x.voci.length);
+  el.innerHTML = `
+    <div class="legenda"><span><i style="background:var(--muted)"></i>Già nel tuo Google Calendar</span><span><i style="background:var(--urg)"></i>Date trovate nelle mail</span></div>
+    <div class="settimana">${sett.map(d => { const v = per(d); return `<button class="gg ${iso(d) === iso(t0) ? 'oggi' : ''}" type="button" data-giorno="${iso(d)}"><span class="nn">${esc(new Intl.DateTimeFormat('it-IT', { weekday: 'short' }).format(d))}</span><b>${d.getDate()}</b><span class="puntini">${v.slice(0, 6).map(x => `<i class="${x.tipo === 'mail' ? 'm' : ''}"></i>`).join('')}</span></button>`; }).join('')}</div>
+    ${S.errori.calendario ? `<p class="small" style="color:var(--urg)">${esc(S.errori.calendario)} Qui sotto vedi solo le date trovate nelle mail.</p>` : ''}
+    <div class="agenda">${agenda.length ? agenda.map(({ d, voci }) => `<div class="giorno" id="g-${iso(d)}"><h3>${esc(iso(d) === iso(t0) ? 'Oggi, ' + fmtG.format(d) : fmtG.format(d))}</h3>
+      ${voci.map(v => `<div class="ev ${v.tipo}"><span class="h">${esc(v.ora)}</span><span class="t"><b>${esc(v.titolo)}</b>${v.sub ? `<br><span class="small muted">${esc(v.sub)}</span>` : ''}</span>
+        ${v.tipo === 'mail' ? (S.aggiunti[v.s.chiave] ? '<span class="chip ok">IN CALENDARIO</span>' : `<button class="btn" type="button" data-addcal="${esc(v.s.chiave)}">Aggiungi</button>`) : '<span></span>'}</div>`).join('')}
+    </div>`).join('') : '<p class="muted">Nessun impegno nei prossimi 30 giorni.</p>'}
+    ${scad.filter(s => s.ms >= addD(t0, 31).getTime()).length ? `<div class="giorno"><h3>Più avanti</h3>${scad.filter(s => s.ms >= addD(t0, 31).getTime()).map(s => `<div class="ev mail"><span class="h">${esc(fmtGb.format(new Date(s.ms)))}</span><span class="t"><b>${esc(s.titolo)}</b><br><span class="small muted">dalla mail di ${esc(s.thread.fromName)}</span></span>${S.aggiunti[s.chiave] ? '<span class="chip ok">IN CALENDARIO</span>' : `<button class="btn" type="button" data-addcal="${esc(s.chiave)}">Aggiungi</button>`}</div>`).join('')}</div>` : ''}
+    </div>`;
+}
+function renderPratiche() {
+  const el = $('#v-pratiche');
+  const g = new Map();
+  for (const t of S.threads) { const p = A(t).pratica; if (!p) continue; if (!g.has(p)) g.set(p, []); g.get(p).push(t); }
+  const card = [...g.entries()].map(([nome, ts]) => {
+    ts.sort((a, b) => b.date - a.date);
+    const aperti = ts.filter(t => !fatto(t));
+    const stato = aperti.some(t => A(t).azione === 'rispondere') ? ['Devi rispondere', 'oggi'] : aperti.some(t => A(t).azione === 'attesa') ? ['Aspetti una risposta', 'sett'] : ['In ordine', 'ok'];
+    const urg = aperti.some(t => A(t).urgenza === 'urgente');
+    const sc = ts.flatMap(t => A(t).scadenze || []).filter(s => Date.parse(s.data) >= oggi0().getTime()).sort((a, b) => a.data.localeCompare(b.data))[0];
+    return { nome, ts, stato, urg, sc, peso: (urg ? 0 : 1) * 10 + (stato[1] === 'ok' ? 2 : stato[1] === 'sett' ? 1 : 0) };
+  }).sort((a, b) => a.peso - b.peso);
+  el.innerHTML = card.length ? `<div class="pratiche">${card.map(c => `<div class="card pratica">
+      <div class="chips">${c.urg ? '<span class="chip urg">URGENTE</span>' : ''}<span class="chip ${c.stato[1]}">${c.stato[0].toUpperCase()}</span></div>
+      <h3>${esc(c.nome)}</h3>
+      ${c.sc ? `<p class="small"><b>Prossima data:</b> ${esc(fmtGb.format(new Date(c.sc.data + 'T09:00')))}${c.sc.ora ? ' ' + esc(c.sc.ora) : ''} · ${esc(c.sc.titolo)}</p>` : ''}
+      <ul>${c.ts.map(t => `<li><button class="link" type="button" data-apri="${esc(t.id)}">${esc(t.fromName)}: ${esc(t.subject)}</button></li>`).join('')}</ul>
+    </div>`).join('')}</div>` : '<div class="card vuoto">Nessuna pratica riconosciuta nelle mail recenti.</div>';
+}
+
+/* =====================================================================
+   AZIONI
+   ===================================================================== */
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const t = S.threads.find(x => x.id === S.sel);
+  if (b.dataset.tab) { S.tab = b.dataset.tab; return render(); }
+  if (b.dataset.cont) {
+    if (b.dataset.cont === 'scadenze') S.tab = 'calendario'; else { S.tab = 'posta'; S.filtro = b.dataset.cont; S.sel = null; }
+    return render();
+  }
+  if (b.dataset.filtro) { S.filtro = b.dataset.filtro; return render(); }
+  if (b.dataset.sel || b.dataset.apri) {
+    S.sel = b.dataset.sel || b.dataset.apri; S.tab = 'posta'; S.conferma = null; render();
+    $('#dettaglio')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    const tt = S.threads.find(x => x.id === S.sel);
+    if (S.modo === 'live' && tt && !tt.messages) { try { await leggiThread(tt); render(); } catch (_) {} }
+    return;
+  }
+  if (b.dataset.giorno) { document.getElementById('g-' + b.dataset.giorno)?.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
+  if (b.dataset.addcal) return aggiungiCal(b.dataset.addcal, b);
+  if (b.dataset.ritocco) return ritocca(b.dataset.ritocco);
+  const act = b.dataset.act; if (!act) return;
+  if (act === 'live') return aggiornaLive();
+  if (act === 'riprova') { S.errori = {}; return S.modo === 'live' ? aggiornaLive() : render(); }
+  if (act === 'chiudi') { S.sel = null; S.conferma = null; render(); window.scrollTo({ top: $('.tabs').offsetTop - 10 }); return; }
+  if (!t) return;
+  if (act === 'leggi') { try { await leggiThread(t); } catch (er) { toast(copiaErrore(er, 'Gmail')); } return render(); }
+  if (act === 'fatto') { if (fatto(t)) delete S.fatti[t.id]; else S.fatti[t.id] = t.lastMsgId; salva(); toast(fatto(t) ? 'Segnata come fatta' : 'Rimessa tra le cose da fare'); return render(); }
+  if (act === 'bozza') {
+    if (S.modo === 'demo') { S.bozze[t.id] = { testo: "Gentile " + t.fromName + ",\nla ringrazio per il messaggio. [DA COMPLETARE: risposta]\n\nCordiali saluti,\nDott.ssa Federica Spadazzi", note: 'Bozza di esempio (demo).', per: t.lastMsgId }; if (S.analisi[t.id]) S.analisi[t.id].azione = 'rispondere'; return render(); }
+    S.lavorandoBozza = t.id; render();
+    try { await preparaBozza(t); if (S.analisi[t.id] && !['rispondere', 'attesa'].includes(S.analisi[t.id].azione)) S.analisi[t.id].azione = 'rispondere'; } catch (er) { toast(copiaErrore(er, 'Claude')); }
+    S.lavorandoBozza = null; return render();
+  }
+  if (act === 'invia') { salvaTesto(); S.conferma = { id: t.id }; return render(); }
+  if (act === 'invia-no') { S.conferma = null; return render(); }
+  if (act === 'invia-ok') return invia(t, b);
+  if (act === 'bozza-gmail') return bozzaGmail(t, b);
+  if (act === 'ritocco') return ritocca($('#ritocco-libero')?.value || '');
+});
+document.addEventListener('input', e => { if (e.target.id === 'testo-bozza') salvaTesto(); });
+function salvaTesto() { const ta = $('#testo-bozza'); if (!ta) return; const b = S.bozze[ta.dataset.bozza]; if (b) { b.testo = ta.value; salva(); } }
+
+async function invia(t, btn) {
+  salvaTesto();
+  const testo = S.bozze[t.id]?.testo?.trim(); if (!testo) return;
+  btn.disabled = true; btn.textContent = 'Invio…';
+  if (S.modo === 'demo') { await new Promise(r => setTimeout(r, 600)); S.fatti[t.id] = t.lastMsgId; S.conferma = null; toast('Demo: in modalità reale la risposta sarebbe partita a ' + t.fromName); S.sel = null; return render(); }
+  try {
+    await leggiThread(t);
+    await MCP.callTool(GMAIL, 'reply', { messageId: t.lastMsgId, body: testo });
+    S.fatti[t.id] = t.lastMsgId; S.conferma = null; salva();
+    toast('Risposta inviata a ' + t.fromName); S.sel = null;
+  } catch (e) {
+    S.conferma = null;
+    toast(['server_unavailable', 'upstream_error'].includes(e?.code) ? 'Non so se è partita: controlla in Gmail tra le "Inviate" prima di riprovare.' : copiaErrore(e, 'Gmail'));
+  }
+  render();
+}
+async function bozzaGmail(t, btn) {
+  salvaTesto();
+  const testo = S.bozze[t.id]?.testo?.trim(); if (!testo) return;
+  if (S.modo === 'demo') return toast('Demo: in modalità reale la bozza comparirebbe nella tua Gmail.');
+  btn.disabled = true;
+  try {
+    await leggiThread(t);
+    await MCP.callTool(GMAIL, 'create_draft', { replyToMessageId: t.lastMsgId, to: t.lastFromMe ? [] : [t.fromEmail], subject: /^re:/i.test(t.subject) ? t.subject : 'Re: ' + t.subject, body: testo });
+    toast('Bozza salvata in Gmail: la trovi anche dal telefono.');
+  } catch (e) { toast(copiaErrore(e, 'Gmail')); }
+  btn.disabled = false;
+}
+async function ritocca(istr) {
+  const t = S.threads.find(x => x.id === S.sel); if (!t || !istr.trim()) return;
+  salvaTesto();
+  if (S.modo === 'demo') return toast('Demo: in modalità reale Claude riscriverebbe la bozza: "' + istr + '".');
+  const prima = S.bozze[t.id]?.testo;
+  S.lavorandoBozza = t.id; delete S.bozze[t.id]; render();
+  try { await preparaBozza(t, istr, prima); } catch (e) { S.bozze[t.id] = { testo: prima, note: '', per: t.lastMsgId }; toast(copiaErrore(e, 'Claude')); }
+  S.lavorandoBozza = null; render();
+}
+async function aggiungiCal(chiave, btn) {
+  const s = tutteLeScadenze().find(x => x.chiave === chiave) || S.threads.flatMap(t => (A(t).scadenze || []).map(x => ({ ...x, thread: t, chiave: t.id + '|' + x.data + '|' + x.titolo }))).find(x => x.chiave === chiave);
+  if (!s) return;
+  if (S.modo === 'demo') { S.aggiunti[chiave] = 1; toast('Demo: in modalità reale «' + s.titolo + '» andrebbe nel tuo Google Calendar.'); return render(); }
+  btn.disabled = true; btn.textContent = 'Aggiungo…';
+  const input = s.ora
+    ? { summary: s.titolo, startTime: s.data + 'T' + s.ora + ':00', endTime: isoLocal(new Date(Date.parse(s.data + 'T' + s.ora + ':00') + 36e5)), description: 'Dalla mail: ' + s.thread.subject }
+    : { summary: s.titolo, allDay: true, startTime: s.data + 'T00:00:00', endTime: iso(addD(new Date(s.data + 'T12:00'), 1)) + 'T00:00:00', description: 'Dalla mail: ' + s.thread.subject };
+  try { await MCP.callTool(CAL, 'create_event', input); S.aggiunti[chiave] = 1; salva(); toast('Aggiunto al calendario: ' + s.titolo); caricaCalendario(); }
+  catch (e) { toast(['server_unavailable', 'upstream_error'].includes(e?.code) ? 'Non so se è stato aggiunto: controlla il calendario prima di riprovare.' : copiaErrore(e, 'Google Calendar')); }
+  render();
+}
+$('#aggiorna').addEventListener('click', () => aggiornaLive());
+$('#pulisci').addEventListener('click', () => { try { localStorage.removeItem(STORE); } catch (_) {} S.analisi = {}; S.bozze = {}; S.fatti = {}; S.aggiunti = {}; S.auto = false; toast('Dati cancellati da questo dispositivo.'); if (S.modo === 'demo') avviaDemo(); else render(); });
+
+/* =====================================================================
+   AVVIO
+   ===================================================================== */
+function avviaDemo() { const d = demo(); Object.assign(S, { modo: 'demo', threads: d.threads, analisi: d.analisi, bozze: d.bozze, fatti: {}, aggiunti: {}, eventi: d.eventi, recap: d.recap, ultimo: null }); render(); }
+avviaDemo();
+(async () => {
+  if (!window.claude?.use) return;
+  const [m, s] = await Promise.all([claude.use('mcp').catch(() => null), claude.use('sample').catch(() => null)]);
+  MCP = m; SAMPLE = s;
+  S.liveDisponibile = !!(m && s);
+  let auto = false; try { auto = !!JSON.parse(localStorage.getItem(STORE) || '{}').auto; } catch (_) {}
+  if (S.liveDisponibile && auto) { carica(); S.threads = []; S.recap = ''; S.eventi = []; aggiornaLive(); }
+  else render();
+})();
+</script>
