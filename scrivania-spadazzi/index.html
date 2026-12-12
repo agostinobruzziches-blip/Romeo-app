@@ -113,6 +113,42 @@ main { padding-block: 18px 48px; display: grid; gap: 22px; }
 .voce .az { grid-column: 2; grid-row: 1 / span 2; background: var(--soft); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; font-weight: 600; font-size: 1rem; white-space: nowrap; }
 .voce.leggi .az { background: var(--soft); color: var(--fg); }
 @media (max-width: 460px) { .voce { grid-template-columns: minmax(0, 1fr); } .voce .az { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 6px; } }
+.punti { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.punti li { display: grid; grid-template-columns: 10px minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: 1.04rem; }
+.punti li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--c, var(--muted)); }
+.tab { overflow: hidden; }
+.th, .riga2 { display: grid; grid-template-columns: 10px minmax(0, 11rem) minmax(0, 1fr) 6.5rem 7.5rem; gap: 4px 14px; align-items: center; padding: 12px 16px; }
+.th { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--soft); padding-block: 8px; }
+.riga2 { width: 100%; border: 0; border-top: 1px solid var(--line); background: var(--card); text-align: left; cursor: pointer; color: var(--fg); }
+.riga2:hover { background: var(--soft); }
+.riga2 .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.riga2 .chi { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.riga2 .chi small { display: block; font-weight: 400; color: var(--muted); font-size: .82rem; }
+.riga2 .cosa { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: .98rem; }
+.riga2 .scad { font-size: .88rem; font-weight: 600; color: var(--urg); white-space: nowrap; }
+.riga2 .az { justify-self: end; font-size: .92rem; font-weight: 600; border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; white-space: nowrap; background: var(--soft); }
+@media (max-width: 640px) {
+  .th { display: none; }
+  .riga2 { grid-template-columns: 10px minmax(0, 1fr) auto; }
+  .riga2 .dot { grid-row: 1; } .riga2 .chi { grid-column: 2; grid-row: 1; } .riga2 .az { grid-column: 3; grid-row: 1 / span 3; align-self: center; }
+  .riga2 .cosa { grid-column: 2; grid-row: 2; } .riga2 .scad { grid-column: 2; grid-row: 3; }
+  .riga2 .scad:empty { display: none; }
+}
+.scheda { margin: 0; display: grid; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); }
+.scheda > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 10px; padding: 9px 14px; border-top: 1px solid var(--line); }
+.scheda > div:first-child { border-top: 0; }
+.scheda dt { color: var(--muted); font-size: .9rem; }
+.scheda dd { margin: 0; overflow-wrap: anywhere; }
+.collega { padding: 18px 20px; display: grid; gap: 12px; }
+.collega .h { font-size: 1.15rem; }
+.stati { list-style: none; margin: 0; padding: 0; display: grid; border: 1px solid var(--line); border-radius: 12px; }
+.stati li { display: flex; justify-content: space-between; gap: 10px; padding: 10px 14px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.stati li:first-child { border-top: 0; }
+.stati .ok { color: var(--ok); font-weight: 600; }
+.stati .no { color: var(--urg); font-weight: 600; }
+.stati .forse { color: var(--muted); }
+.passi { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+.copia { white-space: pre-wrap; font-family: var(--font-ui); font-size: .92rem; background: var(--soft); border-radius: 10px; padding: 12px 14px; margin: 0; user-select: all; }
 .fine { text-align: center; padding: 26px 18px; display: grid; gap: 6px; }
 .fine b { font-size: 1.3rem; font-family: var(--font-text); }
 
@@ -307,7 +343,12 @@ function demo() {
   const threads = th.map(x => ({ id: x.id, lastMsgId: x.id + '-m' + x.body.length, fromName: x.fromName, fromEmail: x.fromEmail, subject: x.subject, snippet: x.body.at(-1)[2].slice(0, 140),
     date: x.date, unread: x.unread, lastFromMe: x.lastFromMe, count: x.count,
     messages: x.body.map(([chi, ms, testo]) => ({ from: chi, date: ms, body: testo, fromMe: chi === 'Tu' })) }));
-  const recap = "Due cose urgenti: l'Avv. Bianchi vuole la relazione su Mario Rossi entro giovedì 18 (udienza il 19), e il CTU Neri aspetta entro domani la conferma per le operazioni peritali di lunedì alle 10. Il sig. Conti ti ha scritto due volte per i referti INAIL e la sig.ra Santoro chiede di spostare la visita di giovedì. Aspetti ancora la risposta dell'Avv. Marini sulla bozza Esposito, che serve alla compagnia entro il 22. Le bozze di risposta sono pronte.";
+  const recap = [
+    { tipo: 'urgente', testo: 'Avv. Bianchi: relazione Rossi entro giovedì 18 (udienza il 19).' },
+    { tipo: 'urgente', testo: 'CTU Neri: conferma entro domani per le operazioni peritali di lunedì ore 10.' },
+    { tipo: 'rispondere', testo: 'Conti ti ha scritto due volte per i referti INAIL; Santoro chiede di spostare giovedì.' },
+    { tipo: 'attesa', testo: 'Aspetti l’Avv. Marini sulla bozza Esposito: la compagnia la vuole entro il 22.' },
+  ];
   return { threads, analisi: a, bozze: Object.fromEntries(Object.entries(b).map(([k, v]) => [k, { testo: v.testo, note: v.note, per: threads.find(x => x.id === k).lastMsgId }])), eventi: evDemo, recap };
 }
 
@@ -439,8 +480,8 @@ async function aggiornaLive() {
   try {
     const att = visibili().filter(t => ['rispondere', 'attesa'].includes(A(t).azione) || ['urgente', 'oggi'].includes(A(t).urgenza)).slice(0, 25)
       .map(t => `- [${A(t).urgenza}/${A(t).azione}] ${t.fromName}: ${A(t).riassunto}`).join('\n');
-    const { text } = await SAMPLE(`Scrivi per la Dott.ssa Federica Spadazzi il punto della mattina sulla sua posta: 3-5 frasi in italiano, con il "tu", calde ma asciutte. Prima le urgenze con le scadenze, poi a chi deve rispondere, poi chi aspetta da lei o da cui aspetta. Niente elenchi puntati, niente saluti.\n\n${att || 'Nessuna conversazione da gestire.'}`, { modelTier: 'quick', cache: { gcTime: 3600000 } });
-    S.recap = text.trim();
+    const out = await SAMPLE.json(`Scrivi per la Dott.ssa Federica Spadazzi il punto della mattina sulla sua posta, in 3-5 punti brevissimi (massimo 90 caratteri ciascuno), in italiano, con il "tu". Prima le urgenze con le scadenze, poi a chi deve rispondere, poi chi aspetta. Rispondi solo con un array JSON di oggetti {"tipo": "urgente"|"rispondere"|"attesa"|"agenda", "testo": "..."}.\n\n${att || 'Nessuna conversazione da gestire.'}`, { modelTier: 'quick', cache: { gcTime: 3600000 } });
+    S.recap = Array.isArray(out) ? out.filter(x => x && x.testo).slice(0, 5).map(x => ({ tipo: String(x.tipo || ''), testo: String(x.testo) })) : '';
   } catch (e) { S.recap = ''; }
   render();
   /* 3. bozze pronte per le più importanti */
@@ -527,20 +568,55 @@ function render() {
 
 function avvisi() {
   let h = '';
-  if (S.modo === 'demo') h += `<div class="avviso demo"><span><b>Questa è una prova con mail inventate.</b> ${S.liveDisponibile ? 'Quando vuoi, collega la tua posta.' : 'Per usarla con la tua posta va aperta dal tuo account Claude, con Gmail e Google Calendar collegati.'}</span>${S.liveDisponibile ? '<button class="btn primary" type="button" data-act="live">Collega la mia posta</button>' : ''}</div>`;
+  if (S.modo === 'demo') h += `<div class="avviso demo"><span><b>Stai guardando una prova con mail inventate.</b></span></div>` + (S.liveDisponibile ? pannelloCollega() : S.mostraIstruzioni ? pannelloCopia() : '<button class="link" type="button" data-act="istruzioni">Come la uso con la mia posta?</button>');
   for (const [k, v] of Object.entries(S.errori)) h += `<div class="avviso err" role="alert"><span><b>${esc({ posta: 'Posta', calendario: 'Calendario', claude: 'Claude' }[k])}:</b> ${esc(v)}</span><button class="btn" type="button" data-act="riprova">Riprova</button></div>`;
   if (S.lavoro) h += `<div class="lavoro" role="status"><span class="giro"></span>${esc(S.lavoro)}</div>`;
   return h;
 }
 
+function prossimaData(t) {
+  const s = (A(t).scadenze || []).map(x => ({ ...x, ms: Date.parse(x.data + 'T' + (x.ora || '09:00') + ':00') })).filter(x => x.ms >= oggi0().getTime()).sort((a, b) => a.ms - b.ms)[0];
+  return s ? cap(fmtGb.format(new Date(s.ms))) + (s.ora ? ' ' + s.ora : '') : '';
+}
+const STATO = { ok: ['ok', 'Collegato'], chiede: ['forse', 'Pronto: alla prima lettura ti chiede il permesso'], reauth: ['no', 'Da ricollegare'], manca: ['no', 'Non collegato'] };
+function pannelloCollega() {
+  const c = S.conn || {}, g = c.gmail || 'chiede', k = c.cal || 'chiede';
+  const riga = (nome, st, nota) => `<li><span>${nome}${nota ? ` <span class="muted small">(${nota})</span>` : ''}</span><span class="${STATO[st][0]}">${STATO[st][1]}</span></li>`;
+  const manca = g === 'manca' || g === 'reauth';
+  return `<div class="card collega"><b class="h">Usa la tua posta</b>
+    <ul class="stati">${riga('Gmail', g)}${riga('Google Calendar', k, 'facoltativo')}${riga('Claude', 'ok')}</ul>
+    ${manca
+      ? `<p>Prima ${g === 'reauth' ? 'ricollega' : 'collega'} Gmail al tuo Claude: su claude.ai apri <b>Impostazioni → Connettori</b>, scegli Gmail e accedi con la casella dello studio. Poi torna qui e premi "Ricontrolla".</p>
+         <div class="altre-az"><a class="btn" href="https://claude.ai/settings/connectors" target="_blank" rel="noopener">Apri le impostazioni</a><button class="btn" type="button" data-act="ricontrolla">Ricontrolla</button></div>`
+      : `<button class="btn primary grande" type="button" data-act="live">Collega la mia posta</button>
+         <p class="small muted">La prima volta Claude ti chiede il permesso di leggere la posta e il calendario. Le mail restano nel tuo account.</p>`}
+  </div>`;
+}
+const MESSAGGIO_COPIA = 'Pubblica come artefatto il file index.html che ti allego, con accesso a Gmail (search_threads, get_thread, reply, create_draft), a Google Calendar (list_events, create_event) e a Claude (sample). Poi dammi il link.';
+function pannelloCopia() {
+  return `<div class="card collega"><b class="h">Per usarla con la tua posta</b>
+    <p class="small muted">Da qui puoi solo provarla. Per collegare la tua posta serve una copia della pagina sul tuo account Claude:</p>
+    <ol class="passi">
+      <li>Su claude.ai apri <b>Impostazioni → Connettori</b> e collega Gmail e Google Calendar.</li>
+      <li>Apri <b>claude.ai/code</b> e allega il file della Scrivania (index.html).</li>
+      <li>Incolla questo messaggio e invialo:</li>
+    </ol>
+    <pre class="copia" id="msg-copia">${esc(MESSAGGIO_COPIA)}</pre>
+    <button class="btn" type="button" data-act="copia">Copia il messaggio</button>
+    <p class="small muted">Poi apri il link che ti dà Claude e premi "Collega la mia posta".</p>
+  </div>`;
+}
 function voce(t, g) {
   const a = A(t);
-  return `<button class="voce ${a.azione === 'leggere' ? 'leggi' : ''}" type="button" data-apri="${esc(t.id)}" style="--c:${g ? g.c : 'var(--line)'}">
-    <span class="chi">${esc(t.fromName)}<span class="quando">${esc(quando(t.date))}</span></span>
+  return `<button class="riga2" type="button" data-apri="${esc(t.id)}" style="--c:${g ? g.c : 'var(--line)'}">
+    <span class="dot" aria-hidden="true"></span>
+    <span class="chi">${esc(t.fromName)}<small>${esc(quando(t.date))}</small></span>
     <span class="cosa">${esc(a.riassunto || t.subject)}</span>
-    <span class="az" aria-hidden="true">${etichettaAzione(t)}</span>
+    <span class="scad">${esc(prossimaData(t))}</span>
+    <span class="az" aria-hidden="true">${etichettaAzione(t)} ›</span>
   </button>`;
 }
+const intestazione = '<div class="th" aria-hidden="true"><span></span><span>Chi</span><span>Cosa serve</span><span>Scadenza</span><span></span></div>';
 
 const ICONE = {"urg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3 2.5 20h19L12 3z\"/><path d=\"M12 10v4\"/><path d=\"M12 17.5v.01\"/></svg>", "risp": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h10a6 6 0 0 1 6 6v4\"/></svg>", "att": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/></svg>", "cal": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15\" rx=\"2\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/></svg>"};
 function tasti() {
@@ -565,23 +641,24 @@ function paginaCasa() {
   <section class="card punto" aria-labelledby="t-punto">
     <h2 class="tit" id="t-punto">Il punto di oggi</h2>
     <div class="tasti">${tasti()}</div>
-    <p class="testo ${S.recap ? '' : 'vuoto'}">${esc(S.recap || (S.lavoro ? 'Sto leggendo la posta: tra poco qui trovi il punto della giornata.' : 'Nessun riepilogo per ora.'))}</p>
+    ${Array.isArray(S.recap) && S.recap.length
+      ? `<ul class="punti">${S.recap.map(x => `<li style="--c:${{ urgente: 'var(--urg)', rispondere: 'var(--risp)', attesa: 'var(--att)', agenda: 'var(--cal)' }[x.tipo] || 'var(--muted)'}">${esc(x.testo)}</li>`).join('')}</ul>`
+      : `<p class="testo ${S.recap ? '' : 'vuoto'}">${esc(S.recap || (S.lavoro ? 'Sto leggendo la posta: tra poco qui trovi il punto della giornata.' : 'Nessun riepilogo per ora.'))}</p>`}
     ${tot ? `<div class="barra"><span class="t">${fare.length ? `Ti restano <b>${fare.length}</b> ${fare.length === 1 ? 'mail' : 'mail'} da sbrigare${fatte ? `, ne hai già sbrigate ${fatte}` : ''}.` : 'Hai sbrigato tutto.'}</span><span class="b" aria-hidden="true"><i style="width:${pct}%"></i></span></div>` : ''}
     ${fare.length ? `<button class="btn primary grande" type="button" data-apri="${esc(coda()[0].id)}">Comincia dalla prima</button>` : ''}
   </section>
 
   ${gruppi.length ? gruppi.map(({ g, lista }) => `<section class="gruppo" aria-labelledby="g-${g.id}">
       <h2 id="g-${g.id}" style="--c:${g.c}"><span class="pal" aria-hidden="true"></span>${g.tit} <span class="n">${lista.length}</span></h2>
-      <p class="spieg">${g.spieg}</p>
-      ${lista.map(t => voce(t, g)).join('')}
+      <div class="card tab">${intestazione}${lista.map(t => voce(t, g)).join('')}</div>
     </section>`).join('')
     : `<div class="card fine"><b>Tutto sbrigato.</b><span class="muted">Non ci sono mail che aspettano una tua risposta.</span></div>`}
 
   ${agendaHtml()}
 
   ${leggere.length || giaFatte.length ? `<section class="gruppo">
-    ${leggere.length ? `<details class="altro"><summary>Altre mail, solo da leggere (${leggere.length})</summary><div class="gruppo">${leggere.map(t => voce(t, null)).join('')}</div></details>` : ''}
-    ${giaFatte.length ? `<details class="altro"><summary>Già sbrigate (${giaFatte.length})</summary><div class="gruppo">${giaFatte.map(t => voce(t, { c: 'var(--ok)' })).join('')}</div></details>` : ''}
+    ${leggere.length ? `<details class="altro"><summary>Altre mail, solo da leggere (${leggere.length})</summary><div class="card tab" style="margin-top:10px">${leggere.map(t => voce(t, null)).join('')}</div></details>` : ''}
+    ${giaFatte.length ? `<details class="altro"><summary>Già sbrigate (${giaFatte.length})</summary><div class="card tab" style="margin-top:10px">${giaFatte.map(t => voce(t, { c: 'var(--ok)' })).join('')}</div></details>` : ''}
   </section>` : ''}`;
 }
 
@@ -616,8 +693,14 @@ function paginaMail(t) {
   <article class="mail" aria-labelledby="m-chi">
     <div class="da">
       <b id="m-chi">${esc(t.lastFromMe ? 'A ' + (t.to || t.fromName) : t.fromName)}</b>
-      <span class="ogg">${esc(t.subject)} · ${esc(quando(t.date))}${pos >= 0 ? ` · ${pos + 1} di ${q.length}` : ''}</span>
+      ${pos >= 0 ? `<span class="ogg">Mail ${pos + 1} di ${q.length} da sbrigare</span>` : ''}
     </div>
+    <dl class="scheda">
+      <div><dt>Oggetto</dt><dd>${esc(t.subject)}</dd></div>
+      <div><dt>Ricevuta</dt><dd>${esc(cap(fmtG.format(new Date(t.date))))}, ${esc(fmtO.format(new Date(t.date)))}</dd></div>
+      <div><dt>Tipo</dt><dd>${esc(a.categoria)}${a.pratica ? ' · ' + esc(a.pratica) : ''}</dd></div>
+      ${prossimaData(t) ? `<div><dt>Scadenza</dt><dd><b style="color:var(--urg)">${esc(prossimaData(t))}</b></dd></div>` : ''}
+    </dl>
 
     <div class="chiede"><span class="tit">${a.azione === 'attesa' ? 'Situazione' : 'Cosa ti chiede'}</span><p>${esc(a.riassunto || t.snippet)}</p>${pronta && b.note ? `<p class="small"><b>Attenzione:</b> ${esc(b.note)}</p>` : ''}</div>
 
@@ -677,6 +760,14 @@ document.addEventListener('click', async e => {
   const act = b.dataset.act; if (!act) return;
   if (act === 'live') return aggiornaLive();
   if (act === 'riprova') { S.errori = {}; return S.modo === 'live' ? aggiornaLive() : render(); }
+  if (act === 'istruzioni') { S.mostraIstruzioni = true; return render(); }
+  if (act === 'ricontrolla') { await statoConnettori(); return render(); }
+  if (act === 'copia') {
+    const ok = () => toast('Messaggio copiato.');
+    const ko = () => { const r = document.createRange(); r.selectNodeContents($('#msg-copia')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); toast('Selezionato: copialo con Copia.'); };
+    try { navigator.clipboard.writeText(MESSAGGIO_COPIA).then(ok, ko); } catch (_) { ko(); }
+    return;
+  }
   if (act === 'agenda') { document.getElementById('g-agenda')?.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
   if (act === 'casa') { salvaTesto(); S.sel = null; render(); window.scrollTo({ top: 0 }); return; }
   const t = S.threads.find(x => x.id === S.sel); if (!t) return;
@@ -758,6 +849,14 @@ $('#pulisci').addEventListener('click', () => { try { localStorage.removeItem(ST
 /* =====================================================================
    AVVIO
    ===================================================================== */
+/* Stato dei connettori senza chiedere niente: listTools non fa comparire richieste di permesso. */
+async function statoConnettori() {
+  try {
+    const r = await MCP.listTools();
+    const st = nome => { const x = (r.servers || []).find(v => v.server === nome); if (!x) return 'manca'; return x.authStatus === 'connected' ? 'ok' : x.authStatus === 'needs_reauth' ? 'reauth' : 'chiede'; };
+    S.conn = { gmail: st(GMAIL), cal: st(CAL) };
+  } catch (_) { S.conn = null; }
+}
 function avviaDemo() { const d = demo(); Object.assign(S, { modo: 'demo', threads: d.threads, analisi: d.analisi, bozze: d.bozze, fatti: {}, aggiunti: {}, eventi: d.eventi, recap: d.recap, ultimo: null, sel: null }); render(); }
 avviaDemo();
 (async () => {
@@ -765,6 +864,7 @@ avviaDemo();
   const [m, s] = await Promise.all([claude.use('mcp').catch(() => null), claude.use('sample').catch(() => null)]);
   MCP = m; SAMPLE = s;
   S.liveDisponibile = !!(m && s);
+  if (S.liveDisponibile) await statoConnettori();
   let auto = false; try { auto = !!JSON.parse(localStorage.getItem(STORE) || '{}').auto; } catch (_) {}
   if (S.liveDisponibile && auto) aggiornaLive();
   else render();
