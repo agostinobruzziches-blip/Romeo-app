@@ -8,12 +8,13 @@
    Pagina 1: le cose da fare, in gruppi. Pagina 2: una mail alla volta con la risposta pronta. */
 :root {
   --notte: #1a1c4f; --lavanda: #b9bac9;
-  --bg: #f6f6fa; --card: #ffffff; --fg: #17182f; --muted: #4b4d6a; --line: #dcdde7; --soft: #efeff6;
-  --accent: #1a1c4f; --accent-ink: #ffffff;
-  --band: #1a1c4f; --band-ink: #ffffff; --band-sub: #c9cae0;
+  --bg: #f4f4f2; --card: #ffffff; --fg: #1e1e24; --muted: #5b5b64; --line: #e3e3df; --soft: #f0f0ed;
+  --accent: #2a2a31; --accent-ink: #ffffff;
+  --band: #ffffff; --band-ink: #1a1c4f; --band-sub: #5b5b64;
   --urg: #b3261e; --urg-bg: #fdecea;
   --risp: #8a5a00; --risp-bg: #fdf3dc;
-  --att: #1f5aa6; --att-bg: #e7effa;
+  --att: #6a6a76; --att-bg: #ececef;
+  --cal: #3f6e5a; --cal-bg: #e6f0eb;
   --ok: #17643a; --ok-bg: #e4f2ea;
   --demo-bg: #fff4c2; --demo-ink: #3d3200;
   --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -23,17 +24,17 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0f1026; --card: #181a38; --fg: #ecedf5; --muted: #b6b8d0; --line: #33355a; --soft: #22244a;
-    --accent: #c9cae0; --accent-ink: #11122a; --band: #0b0c22; --band-ink: #fff; --band-sub: #c9cae0;
-    --urg: #ff9b93; --urg-bg: #3d1c1f; --risp: #f2c96b; --risp-bg: #3a2e12; --att: #9cc3f5; --att-bg: #182b47;
+    --bg: #141416; --card: #1d1d21; --fg: #ececef; --muted: #a8a8b2; --line: #303036; --soft: #26262b;
+    --accent: #ececef; --accent-ink: #141416; --band: #1d1d21; --band-ink: #d9daea; --band-sub: #a8a8b2;
+    --urg: #ff9b93; --urg-bg: #3d1c1f; --risp: #f2c96b; --risp-bg: #3a2e12; --att: #b4b4be; --att-bg: #2a2a30; --cal: #8fcfb0; --cal-bg: #1d3329;
     --ok: #8fd6ad; --ok-bg: #173527; --demo-bg: #3a3311; --demo-ink: #fbeeb0;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0f1026; --card: #181a38; --fg: #ecedf5; --muted: #b6b8d0; --line: #33355a; --soft: #22244a;
-  --accent: #c9cae0; --accent-ink: #11122a; --band: #0b0c22; --band-ink: #fff; --band-sub: #c9cae0;
-  --urg: #ff9b93; --urg-bg: #3d1c1f; --risp: #f2c96b; --risp-bg: #3a2e12; --att: #9cc3f5; --att-bg: #182b47;
+  --bg: #141416; --card: #1d1d21; --fg: #ececef; --muted: #a8a8b2; --line: #303036; --soft: #26262b;
+  --accent: #ececef; --accent-ink: #141416; --band: #1d1d21; --band-ink: #d9daea; --band-sub: #a8a8b2;
+  --urg: #ff9b93; --urg-bg: #3d1c1f; --risp: #f2c96b; --risp-bg: #3a2e12; --att: #b4b4be; --att-bg: #2a2a30; --cal: #8fcfb0; --cal-bg: #1d3329;
   --ok: #8fd6ad; --ok-bg: #173527; --demo-bg: #3a3311; --demo-ink: #fbeeb0;
   color-scheme: dark;
 }
@@ -49,13 +50,13 @@ button { font: inherit; }
 .small { font-size: .95rem; }
 
 /* Testata */
-.top { background: var(--band); color: var(--band-ink); overflow: hidden; }
+.top { background: var(--band); color: var(--band-ink); overflow: hidden; border-bottom: 1px solid var(--line); }
 .top .wrap { padding-block: 14px; display: flex; align-items: center; gap: 12px; }
 .top .caduceo { height: 66px; width: auto; color: var(--lavanda); flex: none; margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); }
 .top .saluto { flex: 1 1 auto; min-width: 0; }
 .top h1 { font-family: var(--font-name); font-weight: 400; font-size: 2rem; }
 .top .data { color: var(--band-sub); font-size: .95rem; }
-.top .agg { background: transparent; border: 1px solid var(--band-sub); color: var(--band-ink); border-radius: 999px; padding: 8px 14px; cursor: pointer; font-size: .92rem; min-height: 42px; white-space: nowrap; }
+.top .agg { background: var(--card); border: 1px solid var(--line); color: var(--fg); border-radius: 999px; padding: 8px 14px; cursor: pointer; font-size: .92rem; min-height: 42px; white-space: nowrap; }
 .top .agg[disabled] { opacity: .6; cursor: default; }
 
 main { padding-block: 18px 48px; display: grid; gap: 22px; }
@@ -79,7 +80,17 @@ main { padding-block: 18px 48px; display: grid; gap: 22px; }
 @media (prefers-reduced-motion: reduce) { .giro { animation: none; } }
 
 /* Il punto di oggi */
-.punto { padding: 18px 20px; display: grid; gap: 14px; }
+.punto { padding: 20px; display: grid; gap: 16px; }
+.punto .tit { font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.tasti { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 640px) { .tasti { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tasto { border: 0; border-radius: 14px; padding: 14px; text-align: left; cursor: pointer; display: grid; gap: 4px; background: var(--b); color: var(--fg); min-height: 118px; align-content: start; }
+.tasto svg { width: 26px; height: 26px; color: var(--c); }
+.tasto b { font-size: 2rem; line-height: 1.05; font-variant-numeric: tabular-nums; color: var(--c); }
+.tasto .l { font-weight: 600; font-size: 1rem; }
+.tasto .h { font-size: .85rem; color: var(--muted); }
+.tasto:hover { box-shadow: inset 0 0 0 2px var(--c); }
+.tasto[disabled] { cursor: default; opacity: .55; box-shadow: none; }
 .punto .testo { font-family: var(--font-text); font-size: 1.18rem; line-height: 1.6; }
 .punto .testo.vuoto { color: var(--muted); font-style: italic; }
 .barra { display: grid; gap: 6px; }
@@ -99,7 +110,7 @@ main { padding-block: 18px 48px; display: grid; gap: 22px; }
 .voce .chi { font-weight: 700; font-size: 1.08rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .voce .quando { font-weight: 400; color: var(--muted); font-size: .9rem; margin-left: 6px; }
 .voce .cosa { grid-column: 1; color: var(--fg); font-size: 1rem; }
-.voce .az { grid-column: 2; grid-row: 1 / span 2; background: var(--accent); color: var(--accent-ink); border-radius: 10px; padding: 10px 16px; font-weight: 600; font-size: 1rem; white-space: nowrap; }
+.voce .az { grid-column: 2; grid-row: 1 / span 2; background: var(--soft); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; font-weight: 600; font-size: 1rem; white-space: nowrap; }
 .voce.leggi .az { background: var(--soft); color: var(--fg); }
 @media (max-width: 460px) { .voce { grid-template-columns: minmax(0, 1fr); } .voce .az { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 6px; } }
 .fine { text-align: center; padding: 26px 18px; display: grid; gap: 6px; }
@@ -531,6 +542,19 @@ function voce(t, g) {
   </button>`;
 }
 
+const ICONE = {"urg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3 2.5 20h19L12 3z\"/><path d=\"M12 10v4\"/><path d=\"M12 17.5v.01\"/></svg>", "risp": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h10a6 6 0 0 1 6 6v4\"/></svg>", "att": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/></svg>", "cal": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15\" rx=\"2\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/></svg>"};
+function tasti() {
+  const g = id => S.threads.filter(t => !fatto(t) && GRUPPI.find(x => x.id === id).dentro(t)).sort(ordina);
+  const set7 = addD(oggi0(), 8).getTime();
+  const agenda = S.eventi.filter(e => e.inizio >= oggi0().getTime() && e.inizio < set7).length + tutteLeScadenze().filter(s => s.ms < set7).length;
+  const voci = [
+    ['urg', 'var(--urg)', 'var(--urg-bg)', g('prima'), 'Urgenti', 'Apri la prima'],
+    ['risp', 'var(--risp)', 'var(--risp-bg)', g('rispondere'), 'Da rispondere', 'Risposte già pronte'],
+    ['att', 'var(--att)', 'var(--att-bg)', g('attesa'), 'In attesa', 'Aspetti una risposta'],
+  ];
+  return voci.map(([ic, c, b, lista, lab, h]) => `<button class="tasto" type="button" style="--c:${c};--b:${b}" ${lista.length ? `data-apri="${esc(lista[0].id)}"` : 'disabled'}>${ICONE[ic]}<b>${lista.length}</b><span class="l">${lab}</span><span class="h">${lista.length ? h : 'Niente'}</span></button>`).join('')
+    + `<button class="tasto" type="button" style="--c:var(--cal);--b:var(--cal-bg)" data-act="agenda">${ICONE.cal}<b>${agenda}</b><span class="l">Agenda</span><span class="h">Prossimi 7 giorni</span></button>`;
+}
 function paginaCasa() {
   const fare = daFare(), fatte = S.threads.filter(fatto).length, tot = fare.length + fatte;
   const pct = tot ? Math.round(fatte / tot * 100) : 0;
@@ -538,7 +562,9 @@ function paginaCasa() {
   const leggere = daLeggere().sort(ordina), giaFatte = S.threads.filter(fatto).sort((a, b) => b.date - a.date);
   return `
   ${avvisi()}
-  <section class="card punto" aria-label="Il punto di oggi">
+  <section class="card punto" aria-labelledby="t-punto">
+    <h2 class="tit" id="t-punto">Il punto di oggi</h2>
+    <div class="tasti">${tasti()}</div>
     <p class="testo ${S.recap ? '' : 'vuoto'}">${esc(S.recap || (S.lavoro ? 'Sto leggendo la posta: tra poco qui trovi il punto della giornata.' : 'Nessun riepilogo per ora.'))}</p>
     ${tot ? `<div class="barra"><span class="t">${fare.length ? `Ti restano <b>${fare.length}</b> ${fare.length === 1 ? 'mail' : 'mail'} da sbrigare${fatte ? `, ne hai già sbrigate ${fatte}` : ''}.` : 'Hai sbrigato tutto.'}</span><span class="b" aria-hidden="true"><i style="width:${pct}%"></i></span></div>` : ''}
     ${fare.length ? `<button class="btn primary grande" type="button" data-apri="${esc(coda()[0].id)}">Comincia dalla prima</button>` : ''}
@@ -568,7 +594,7 @@ function agendaHtml() {
   const perGiorno = new Map();
   for (const v of voci) { const k = iso(new Date(v.ms)); if (!perGiorno.has(k)) perGiorno.set(k, []); perGiorno.get(k).push(v); }
   return `<section class="gruppo" aria-labelledby="g-agenda">
-    <h2 id="g-agenda" style="--c:var(--accent)"><span class="pal" aria-hidden="true"></span>I prossimi 7 giorni</h2>
+    <h2 id="g-agenda" style="--c:var(--cal)"><span class="pal" aria-hidden="true"></span>I prossimi 7 giorni</h2>
     ${S.errori.calendario ? `<p class="spieg">Il calendario non risponde: qui vedi solo le date trovate nelle mail.</p>` : `<p class="spieg">Il tuo calendario e le date trovate nelle mail. Quelle nuove le metti in agenda con un tocco.</p>`}
     <div class="card agenda">${perGiorno.size ? [...perGiorno.entries()].map(([k, vs]) => {
       const d = new Date(k + 'T12:00');
@@ -651,6 +677,7 @@ document.addEventListener('click', async e => {
   const act = b.dataset.act; if (!act) return;
   if (act === 'live') return aggiornaLive();
   if (act === 'riprova') { S.errori = {}; return S.modo === 'live' ? aggiornaLive() : render(); }
+  if (act === 'agenda') { document.getElementById('g-agenda')?.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
   if (act === 'casa') { salvaTesto(); S.sel = null; render(); window.scrollTo({ top: 0 }); return; }
   const t = S.threads.find(x => x.id === S.sel); if (!t) return;
   if (act === 'leggi') { S.apriMail = true; try { await leggiThread(t); } catch (er) { toast(copiaErrore(er, 'Gmail')); } return render(); }
