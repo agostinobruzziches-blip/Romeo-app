@@ -34,6 +34,20 @@ Una sola colonna, uguale su telefono e PC, in due pagine:
 
 Su questo dispositivo (`localStorage`, chiave `scrivania-spadazzi-v1`) restano solo classificazioni, bozze, mail segnate come fatte e date già aggiunte, per non rifare il lavoro a ogni apertura. Il pulsante in fondo alla pagina le cancella.
 
+## Profilo: per chi è la scrivania
+
+Dal pulsante **Impostazioni** in alto (o dal riquadro che compare prima di collegare la posta):
+
+| | Uso generico (predefinito) | Studio medico-legale |
+|---|---|---|
+| Per chi | chiunque | la Dott.ssa Spadazzi |
+| Categorie | Clienti, Fornitori, Colleghi, Amministrazione, Appuntamenti, Personale, Altro | Paziente, Avvocato, CAF, INPS/INAIL, Tribunale/CTU, Assicurazione… |
+| Urgenze | scadenze entro 48 ore, solleciti, problemi con clienti, ordini, pagamenti | udienze, CTU, termini, visite fissate, solleciti |
+| Bozze | Lei/tu secondo l'interlocutore, firma scelta dall'utente | informazioni dello studio, fondo spese, link di prenotazione, firma "Dott.ssa Federica Spadazzi" |
+| Notifiche automatiche (scheda "Aggiornamenti" di Gmail) | escluse | incluse |
+
+Il profilo (tipo, nome, firma, lavoro in poche parole) è salvato nel browser (`scrivania-profilo-v1`). Classificazioni e bozze ricordano con quale profilo sono state fatte: se il profilo cambia, vengono rifatte.
+
 ## Due modi
 
 - **Demo**: mail, calendario e bozze inventati. Si vede sempre, anche a chi non ha i connettori.
